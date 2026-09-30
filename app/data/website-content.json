@@ -1,0 +1,294 @@
+{
+  "identity": {
+    "name": "Soh Hong Yu",
+    "handle": "UltraRaptorYT",
+    "location": "Singapore",
+    "headline": "AI & Software Engineer | NUS Computer Science | Builder",
+    "tagline": "building things no one asked for",
+    "bio": "Computer Science student at NUS who likes turning annoying real-world problems into working software, AI systems and weird experiments."
+  },
+  "now": {
+    "education": "NUS Bachelor of Computing (Computer Science)",
+    "minor": "Entrepreneurship",
+    "programme": "C-Innovators",
+    "current_project": "FilmGram",
+    "current_role": "Programme and Partnerships Student Assistant, AI Singapore",
+    "open_to": "Summer 2027 software / AI internships",
+    "current_role_status": "Starting October 2026"
+  },
+  "links": {
+    "website": "https://sohhongyu.dev",
+    "github": "https://github.com/UltraRaptorYT",
+    "linkedin": "https://www.linkedin.com/in/soh-hong-yu-ultraraptor",
+    "instagram": "https://www.instagram.com/therealultraraptor",
+    "tiktok": "https://www.tiktok.com/@sohhongyu",
+    "youtube": "https://www.youtube.com/@sohhongyu",
+    "email": "sohhongyu@gmail.com"
+  },
+  "about_copy": [
+    "I build software when doing things manually starts getting annoying.",
+    "Most of my work sits somewhere between software engineering, AI systems, automation and 'wouldn't it be funny if...'.",
+    "I like building things end-to-end and seeing how real people react to them."
+  ],
+  "featured_projects": [
+    {
+      "name": "FilmGram",
+      "id": "filmgram",
+      "category": "AI + creative",
+      "archive_category": "AI & automation",
+      "year": 2026,
+      "status": "current",
+      "one_liner": "An AI video editor for people who would rather build than edit.",
+      "description": "A code-first AI video pipeline: turn a brief into a script, storyboard, editable composition, narration and final render.",
+      "highlight": "On the workbench now",
+      "tech": ["TypeScript", "HyperFrames", "FFmpeg"],
+      "github": "https://github.com/UltraRaptorYT/FilmGram",
+      "website": null,
+      "tags": ["AI", "Video", "Developer Tools"]
+    },
+    {
+      "name": "Enchanted Notebook",
+      "id": "notebook",
+      "category": "AI + creative",
+      "archive_category": "AI & automation",
+      "year": 2026,
+      "one_liner": "Write a question. The notebook answers back.",
+      "description": "A full-screen canvas where handwriting and doodles get an AI reply, traced back onto the page like ink.",
+      "highlight": "An experiment in a more human AI interface",
+      "tech": ["Next.js", "Gemini", "Canvas"],
+      "github": "https://github.com/UltraRaptorYT/EnchantedNotebook",
+      "website": "https://enchanted-notebook.vercel.app"
+    },
+    {
+      "name": "PickMe",
+      "id": "pickme",
+      "category": "AI + creative",
+      "archive_category": "AI & automation",
+      "year": 2026,
+      "one_liner": "Stress-test your product content before AI shoppers do.",
+      "description": "A shopping-agent stress test that spots missing or ambiguous product details before AI shoppers do.",
+      "highlight": "LifeHack 2026 · track winner",
+      "tech": ["React", "FastAPI", "OpenAI API"],
+      "github": null,
+      "website": "https://pickme-lifehack.vercel.app/"
+    },
+    {
+      "name": "Move Together",
+      "id": "mrd-2026",
+      "category": "Useful systems",
+      "archive_category": "Games & events",
+      "year": 2026,
+      "one_liner": "A bilingual, camera-controlled quiz where people answer with their movement.",
+      "description": "A shared browser quiz for one to three players. Raise a hand to join, then move within a 3x3 grid to answer. Pose processing runs locally in the browser.",
+      "highlight": "MRD 2026 - Move Together",
+      "tech": ["Next.js", "TypeScript", "Pose detection"],
+      "github": "https://github.com/UltraRaptorYT/MRD-2026",
+      "website": "https://mrd2026.vercel.app"
+    },
+    {
+      "name": "The Greed Game",
+      "id": "greed-game",
+      "category": "Useful systems",
+      "archive_category": "Games & events",
+      "year": 2026,
+      "one_liner": "A classroom game about chance, choices and cooperation.",
+      "description": "Six crews travel a shared galaxy, manage credits and make choices in a facilitator-led classroom game. Aim for wealth while staying below the limit and avoiding bankruptcy.",
+      "highlight": "Zest Programme - classroom game",
+      "tech": ["Next.js", "TypeScript"],
+      "github": "https://github.com/UltraRaptorYT/GreedGame",
+      "website": "https://zest-greed-game.vercel.app/"
+    },
+    {
+      "name": "L.A.R.P.",
+      "id": "larp",
+      "category": "Useful systems",
+      "archive_category": "Tools",
+      "year": 2026,
+      "one_liner": "A platform for understanding how regulatory amendments ripple through an organisation.",
+      "description": "Trace a regulatory amendment through its documents, find what changes, and give people a clear place to review the impact.",
+      "highlight": "SMU LegalTech 2026 · judge-endorsed 2nd place",
+      "tech": ["Next.js", "Cloudflare R2", "LLMs"],
+      "github": null,
+      "website": null
+    },
+    {
+      "name": "Singen",
+      "id": "singen",
+      "category": "AI + creative",
+      "archive_category": "AI & automation",
+      "year": 2023,
+      "one_liner": "Everyone built a chatbot. We built an AI video pipeline.",
+      "description": "An AI video pipeline built at a hackathon. Everyone built a chatbot. We built something you could watch.",
+      "highlight": "Champion · PolyFinTech API Hackathon 2023",
+      "tech": ["LLM", "ElevenLabs", "FFmpeg"],
+      "github": "https://github.com/UltraRaptorYT/Singen",
+      "website": null
+    },
+    {
+      "name": "Overcooked IRL",
+      "id": "overcooked",
+      "category": "Useful systems",
+      "archive_category": "Games & events",
+      "year": 2026,
+      "one_liner": "A real-world multiplayer game built for a youth camp.",
+      "description": "A shared live platform for six physical game stations, built for a youth camp and used by 80+ participants.",
+      "highlight": "Used by 80+ participants",
+      "tech": ["Next.js", "Supabase", "Kokoro.js"],
+      "github": "https://github.com/UltraRaptorYT/Overcooked",
+      "website": "https://zo-overcooked.vercel.app/"
+    },
+    {
+      "name": "Terraformer / CloudSCAPE",
+      "id": "cloudscape",
+      "category": "Useful systems",
+      "archive_category": "Tools",
+      "year": 2024,
+      "one_liner": "Cloud compliance tooling built during my GovTech software engineering stint.",
+      "description": "Cloud compliance dashboards and reverse-IaC tooling built with GovTech’s Cybersecurity Group.",
+      "highlight": "GovTech · CloudSCAPE",
+      "tech": ["React", "Elasticsearch", "Kibana", "Terraform", "AWS", "Azure"],
+      "github": null,
+      "website": null
+    }
+  ],
+  "experience": [
+    {
+      "organisation": "AI Singapore",
+      "role": "Programme and Partnerships Student Assistant",
+      "period": "Oct 2026 – Sep 2027",
+      "summary": "Supporting AI talent development, youth programmes, outreach, curriculum and gamified learning experiences."
+    },
+    {
+      "organisation": "GovTech Singapore",
+      "role": "Software Engineer",
+      "period": "Apr 2023 – Jun 2024",
+      "summary": "Built compliance dashboards and cloud tooling for CloudSCAPE in the Cybersecurity Group."
+    },
+    {
+      "organisation": "MOE",
+      "role": "Relief Corporate Support Officer + Web Developer",
+      "period": "Sep 2021 – Nov 2022",
+      "summary": "Automated HR workflows with UiPath, Python and VBA, reducing processing time from about 3 hours to under 1 hour."
+    }
+  ],
+  "education": [
+    {
+      "school": "National University of Singapore",
+      "programme": "Bachelor of Computing (Computer Science)",
+      "period": "2026 –",
+      "notes": ["Minor in Entrepreneurship", "C-Innovators Programme"]
+    },
+    {
+      "school": "Singapore Polytechnic",
+      "programme": "Diploma in Applied AI and Analytics",
+      "period": "2021 – 2024",
+      "notes": ["CGPA 3.97", "15 Distinctions", "Director's Honour Roll"]
+    }
+  ],
+  "leadership_community": [
+    {
+      "organisation": "Singapore Youth AI",
+      "role": "Advisor, previously Vice President",
+      "period": "2024 – present",
+      "scale": "700+ members"
+    },
+    {
+      "organisation": "School of Computing Club, Singapore Polytechnic",
+      "role": "President",
+      "period": "2022 – 2023"
+    },
+    {
+      "organisation": "SEED Community",
+      "role": "President",
+      "period": "2022 – 2024",
+      "scale": "250+ members, 26 workshops"
+    },
+    {
+      "organisation": "BW Monastery",
+      "role": "Volunteer / youth and children's programmes",
+      "period": "2017 – present"
+    }
+  ],
+  "community_stats": [
+    {
+      "figure": "700+",
+      "copy": "young people in the Singapore Youth AI community",
+      "credit": "Singapore Youth AI / Advisor"
+    },
+    {
+      "figure": "26",
+      "copy": "workshops brought to life with SEED Community",
+      "credit": "SEED / Former President"
+    }
+  ],
+  "hackathons": [
+    ["LifeHack 2026", "Track Winner", "PickMe"],
+    [
+      "SMU Legal-Tech Hackathon 2026",
+      "2nd place / highly endorsed by judges",
+      "L.A.R.P."
+    ],
+    [
+      "OpenAI GPT-6 Astra Hackathon 2026",
+      "People's Choice Award · Top 6",
+      "Atelier"
+    ],
+    ["NUS Hack&Roll 2026", "Most Entertaining Hack", ""],
+    ["NUS Hack&Roll 2025", "Best Pre-University Hack", ""],
+    ["NUS Hack&Roll 2024", "Best Pre-University Hack", ""],
+    ["PolyFinTech API Hackathon 2023", "Champion", "Singen"],
+    ["Singapore FinTech Festival 2023", "1st Runner Up", ""],
+    ["Batey Hackathon 2022", "Gold Winner", ""]
+  ],
+  "skills": {
+    "strong": [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Supabase",
+      "PostgreSQL",
+      "MongoDB",
+      "Elasticsearch",
+      "Kibana",
+      "AWS",
+      "Azure",
+      "Terraform",
+      "Playwright",
+      "FFmpeg",
+      "Arduino",
+      "ESP32",
+      "LLM APIs",
+      "AI agent workflows"
+    ],
+    "interests": [
+      "AI systems engineering",
+      "Developer tools",
+      "Automation",
+      "Agentic workflows",
+      "Human-centred software",
+      "Entrepreneurship"
+    ]
+  },
+  "site_sections": [
+    "Hero",
+    "Selected builds",
+    "Experience",
+    "Community",
+    "About",
+    "Contact"
+  ],
+  "seo": {
+    "title": "Soh Hong Yu — AI & Software Engineer",
+    "description": "Soh Hong Yu is a Computer Science student at NUS building software, AI systems, experiments and things nobody asked for."
+  },
+  "do_not_publish": [
+    "personal phone number",
+    "application IDs / student IDs",
+    "family financial details",
+    "private scholarship/application statuses",
+    "WhatsApp bot implementation details that violate platform terms"
+  ]
+}

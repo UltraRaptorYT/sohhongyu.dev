@@ -100,7 +100,7 @@ p {
   height: 6px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #65866a;
+  background: var(--accent);
 }
 .skip-link {
   position: fixed;

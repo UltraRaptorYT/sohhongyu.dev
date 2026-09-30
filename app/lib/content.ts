@@ -1,7 +1,9 @@
+import { siteContent } from "./site-content";
+
 export const links = {
-  github: "https://github.com/UltraRaptorYT",
-  linkedin: "https://www.linkedin.com/in/soh-hong-yu-ultraraptor/",
-  email: "mailto:sohhongyu@gmail.com",
+  github: siteContent.links.github,
+  linkedin: siteContent.links.linkedin,
+  email: `mailto:${siteContent.links.email}`,
   beacons: "https://beacons.ai/UltraRaptor",
 };
 
@@ -65,70 +67,44 @@ export const education = [
   },
 ] as const;
 
-export const projects = [
-  {
-    id: "filmgram",
-    name: "FilmGram",
-    number: "01",
-    label: "CURRENTLY ON THE WORKBENCH",
-    displayLabel: "On the workbench",
-    year: 2026,
-    description: "A code-first AI pipeline for turning briefs into videos.",
-    detail:
-      "A video pipeline you can inspect at every step: brief, script, storyboard, HyperFrames composition, narration and render. FilmGram uses local Ollama models, Kokoro narration and FFmpeg, with resumable generation and editable project files. Less time doing repetitive editing. More time making the thing.",
-    tech: ["TypeScript", "Node.js", "HyperFrames", "FFmpeg"],
-    status: "In progress",
-    github: "https://github.com/UltraRaptorYT/FilmGram",
-    website: null,
-  },
-  {
-    id: "notebook",
-    name: "Enchanted Notebook",
-    number: "02",
-    label: "A LITTLE SOFTWARE MAGIC",
-    displayLabel: "A small experiment",
-    year: 2026,
-    description: "Write a question. The notebook answers back.",
-    detail:
-      "A full-screen canvas for handwriting and doodles. Pause your pen and Gemini reads the page, then writes back with a cursive ink-tracing effect. It supports a stylus, touchscreen or mouse, and keeps recent answered pages as notebook memory.",
-    tech: ["Next.js", "Gemini", "Canvas"],
-    status: "Experiment",
-    github: "https://github.com/UltraRaptorYT/EnchantedNotebook",
-    website: "https://enchanted-notebook.vercel.app",
-  },
-  {
-    id: "larp",
-    name: "L.A.R.P.",
-    number: "03",
-    label: "2ND PLACE · SMU LEGALTECH 2026",
-    displayLabel: "Runner-up · SMU LegalTech 2026",
-    year: 2026,
-    description: "Trace regulatory changes before they become legal problems.",
-    detail:
-      "The Localised Amendment Resilience Platform traces regulatory changes through document dependencies to identify affected contracts and internal policies. An interactive graph feeds a human-in-the-loop amendment workflow, with impact prioritisation, version comparison and side-by-side AI-generated diffs.",
-    tech: ["Next.js", "Cloudflare R2", "LLMs"],
-    status: "Hackathon build",
-    github: null,
-    website: null,
-  },
-  {
-    id: "pickme",
-    name: "PickMe",
-    number: "04",
-    label: "LIFEHACK 2026 · REZOLVE AI CONSUMERISM CHALLENGE WINNER",
-    displayLabel: "LifeHack · Rezolve AI challenge winner",
-    year: 2026,
-    description: "Stress-test your product content before AI shoppers do.",
-    detail:
-      "PickMe simulates how AI shopping agents interpret product listings and surfaces missing or ambiguous information. Built as an end-to-end MVP with React, FastAPI and the OpenAI API at LifeHack 2026, where it won the Rezolve AI Consumerism Challenge.",
-    tech: ["React", "FastAPI", "OpenAI API"],
-    status: "Hackathon build",
-    github: null,
-    website: "https://pickme-lifehack.vercel.app/",
-  },
-] as const;
+export type Project = {
+  id: string;
+  name: string;
+  number: string;
+  label: string;
+  displayLabel: string;
+  year: number;
+  archiveCategory: "AI & automation" | "Games & events" | "Data & ML" | "Tools";
+  description: string;
+  detail: string;
+  tech: string[];
+  status: string;
+  github: string | null;
+  website: string | null;
+};
 
-export type Project = (typeof projects)[number];
+export const projects: Project[] = siteContent.featured_projects.map(
+  (project, index) => ({
+    id: project.id,
+    name: project.name,
+    number: String(index + 1).padStart(2, "0"),
+    label:
+      project.highlight ??
+      (project.status === "current" ? "CURRENTLY ON THE WORKBENCH" : "PROJECT"),
+    displayLabel: project.highlight ?? project.category,
+    year: project.year,
+    archiveCategory: project.archive_category as Project["archiveCategory"],
+    description: project.one_liner,
+    detail: project.description ?? project.one_liner,
+    tech: project.tech ?? project.tags ?? [],
+    status:
+      project.status === "current"
+        ? "In progress"
+        : (project.highlight ?? "Project"),
+    github: project.github ?? null,
+    website: project.website ?? null,
+  }),
+);
 
 export const awards = [
   {

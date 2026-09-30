@@ -97,20 +97,38 @@ export function ProjectArchive({
         )}
       </div>
       <div className="archive-list">
-        {filtered.map((project) => (
+        {filtered.map((project, index) => (
           <article
             className="archive-row"
             key={project.id}
             id={project.id}
+            data-category={project.category}
             aria-labelledby={`archive-${project.id}`}
             tabIndex={-1}
           >
-            <div className="archive-row-year">
-              {project.year ?? "Undated"}
-              <small>{project.category}</small>
+            <div className="archive-row-head">
+              <span className="archive-row-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="archive-row-category">{project.category}</span>
+              <span className="archive-row-year">
+                {project.year ?? "Undated"}
+              </span>
+            </div>
+            <div className="archive-row-mark" aria-hidden="true">
+              {project.name
+                .trim()
+                .split(/\s+/)
+                .map((word) => word[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()}
             </div>
             <div className="archive-row-copy">
-              <h2 id={`archive-${project.id}`}>{project.name}</h2>
+              <div className="archive-row-title">
+                <h2 id={`archive-${project.id}`}>{project.name}</h2>
+                <span className="archive-status">{project.status}</span>
+              </div>
               <p>{project.description}</p>
               {project.tech.length > 0 && (
                 <div className="tech-tags">
@@ -119,7 +137,6 @@ export function ProjectArchive({
                   ))}
                 </div>
               )}
-              <span className="archive-status">{project.status}</span>
             </div>
             <div className="archive-row-links">
               {project.website && (

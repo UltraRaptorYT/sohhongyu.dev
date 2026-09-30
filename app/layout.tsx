@@ -4,6 +4,7 @@ import "./globals.css";
 import "./project-art.css";
 import "./workshop-motion.css";
 import "./archive.css";
+import { siteContent } from "./lib/site-content";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,20 +16,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const viewport: Viewport = { themeColor: "#f7f7f5" };
+export const viewport: Viewport = { themeColor: "#f3f0e6" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sohhongyu.dev"),
-  title: "Soh Hong Yu — AI & Software Engineer",
-  description:
-    "Soh Hong Yu is a Computer Science student at NUS building software, AI systems, experiments and things nobody asked for.",
+  title: siteContent.seo.title,
+  description: siteContent.seo.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Soh Hong Yu — AI & Software Engineer",
-    description:
-      "Building things no one asked for. Software, AI systems, and experiments from Hong Yu's workshop.",
+    title: siteContent.seo.title,
+    description: siteContent.seo.description,
     url: "https://sohhongyu.dev",
-    siteName: "Hong Yu's Workshop",
+    siteName: "Hong Yu Makes",
     locale: "en_SG",
     type: "website",
   },

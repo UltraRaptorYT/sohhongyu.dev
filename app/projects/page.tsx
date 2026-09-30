@@ -33,15 +33,29 @@ export default function ProjectsPage() {
         </a>
       </nav>
       <header className="archive-intro">
-        <Link href="/#projects" className="text-link">
-          ← Back to selected work
-        </Link>
-        <h1>The project drawer.</h1>
-        <p>
-          Products, event builds, and experiments.
-          <br />
-          Some shipped. Some taught me something.
-        </p>
+        <div className="archive-intro-copy">
+          <Link href="/#work" className="text-link">
+            ← Back to selected work
+          </Link>
+          <h1>The project drawer.</h1>
+          <p>
+            Products, event builds, and experiments.
+            <br />
+            Some shipped. Some taught me something.
+          </p>
+        </div>
+        <aside className="archive-shelf" aria-label="Project collection">
+          <span className="archive-shelf-label">THE RUNNING COLLECTION</span>
+          <strong>{String(archiveProjects.length).padStart(2, "0")}</strong>
+          <span className="archive-shelf-caption">
+            builds, prototypes &amp; happy accidents
+          </span>
+          <div className="archive-shelf-stamps" aria-hidden="true">
+            <i>AI</i>
+            <i>TOOLS</i>
+            <i>PLAY</i>
+          </div>
+        </aside>
       </header>
       <ProjectArchive projects={archiveProjects} />
       <aside className="archive-elsewhere" aria-labelledby="elsewhere-heading">

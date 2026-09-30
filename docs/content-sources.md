@@ -38,6 +38,9 @@ Sources were reviewed from the `UltraRaptorYT` GitHub account. Project entries a
 | Credit Card Fraud Detection    | [Repository](https://github.com/UltraRaptorYT/Credit-Card-Fraud-Detection): notebook-based learning project; no accuracy claims                                                     |
 | Air Pollution Forecasting      | [Repository](https://github.com/UltraRaptorYT/Air-Pollution-Forecasting): notebook-based learning project; no accuracy claims                                                       |
 | Tether                         | [README](https://github.com/UltraRaptorYT/Tether#readme): Appetizer Hackathon project                                                                                               |
+| Move Together                  | [MRD 2026 README](https://github.com/UltraRaptorYT/MRD-2026#readme) and live site: bilingual one-to-three-player camera quiz; inference stays in the browser                     |
+| The Greed Game                 | [GitHub](https://github.com/UltraRaptorYT/GreedGame) and [live site](https://zest-greed-game.vercel.app/): facilitator-led classroom game for six crews                        |
+| ZestQuest 2026                 | [GitHub](https://github.com/UltraRaptorYT/ZestQuest2026) and [live site](https://zestquest-2026.vercel.app): event scorekeeping UI                                               |
 
 Archive years follow the supplied brief/resume or the repository creation year when a build year is not documented. Website links come from public repository homepage fields; a link does not imply a currently maintained or fully operational deployment.
 
