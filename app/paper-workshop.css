@@ -4748,6 +4748,8 @@ html[data-theme="dark"] .paper-workshop .portfolio-chat::after {
 .paper-workshop .portfolio-chat .chat-form input:focus-visible { outline: none; box-shadow: none; border-color: transparent; }
 .paper-workshop .portfolio-chat .chat-form button { color: #fff7e9; background: #a52825; border-radius: 8px; font: 15px/1 var(--workshop-mono); }
 .paper-workshop .portfolio-chat .chat-form button:hover:not(:disabled) { background: #7e1d1b; }
+.paper-workshop .chat-memory-notice { margin-top: 10px; color: var(--ink); font: 12px/1.4 var(--workshop-mono); }
+.paper-workshop .chat-memory-notice .chat-clear-history { display: inline; min-height: 0; height: auto; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; white-space: normal; }
 .chat-suggestions > p { margin-top: 22px; font: 20px/1.2 var(--workshop-display); }
 .paper-workshop .portfolio-chat .chat-prompts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .paper-workshop .portfolio-chat .chat-prompts button { justify-content: flex-start; min-height: 48px; height: auto; white-space: normal; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; font: 18px/1.2 var(--workshop-display); }
@@ -4756,6 +4758,7 @@ html[data-theme="dark"] .paper-workshop .portfolio-chat::after {
   .paper-workshop .portfolio-chat-section { grid-template-columns: 1fr; }
   .chat-side-intro { position: relative; padding-right: 110px; }
   .chat-side-avatar { position: absolute; right: 0; bottom: 0; width: 95px; }
+  .chat-side-avatar > svg { right: 10px; }
   .chat-side-avatar img { width: 100%; height: auto; }
   .chat-side-intro > p { margin-top: 24px; }
 }
@@ -5642,6 +5645,35 @@ html:has(:is(.archive-year-menu, .archive-book-dialog)) body[data-scroll-locked]
 }
 .archive-book-dialog .library-spread-grid {
   padding-bottom: 20px;
+}
+.archive-book-dialog .library-project-photo {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 32px 0 24px;
+  padding: 10px 10px 9px;
+  background: #f7efdf;
+  box-shadow: 1px 4px 9px #3b281b38;
+  transform: rotate(-1deg);
+}
+.archive-book-dialog .library-project-photo > .paper-tape {
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: calc(50% - 40px);
+  width: 80px;
+  height: 24px;
+  transform: rotate(3deg);
+}
+.archive-book-dialog .library-project-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #eee8dc;
+}
+.archive-book-dialog .library-project-photo figcaption {
+  padding: 8px 3px 1px;
+  color: #514438;
+  font: 400 17px/1.2 var(--workshop-display);
 }
 .library-spread {
   position: relative;
@@ -6756,6 +6788,7 @@ html[data-theme="dark"] .paper-workshop .experience-sequence::before {
     margin-top: 20px;
     font-size: 17px;
   }
+  .paper-workshop .play-note-rays { right: 0; }
   .paper-workshop .playground-tab-list [role="tab"] {
     padding: 10px 12px;
     font-size: 17px;

@@ -95,6 +95,12 @@ html[data-theme="dark"] .about-page .award-record-interactive:hover::before { fi
   .about-page .about-lede { margin-right: 18px; }
   .about-page .long-experience { grid-template-columns: 1fr; gap: 12px; }
   .about-page .award-record { min-height: 135px; }
+  /* Keep the torn edges shallow when the event list grows very tall. */
+  .about-page .hackathon-history[open]::before,
+  .about-page .hackathon-history[open]::after {
+    clip-path: polygon(0 9px, 5% 3px, 12% 8px, 20% 2px, 29% 7px, 38% 3px, 48% 8px, 58% 2px, 68% 7px, 77% 3px, 87% 8px, 95% 2px, 100% 8px, 100% calc(100% - 8px), 93% calc(100% - 3px), 84% calc(100% - 8px), 75% calc(100% - 2px), 65% calc(100% - 7px), 55% calc(100% - 3px), 45% calc(100% - 8px), 35% calc(100% - 2px), 25% calc(100% - 7px), 15% calc(100% - 3px), 7% calc(100% - 8px), 0 calc(100% - 3px));
+  }
+  .about-page .hackathon-history[open]::before { transform: none; }
 }
 @media (max-width: 420px) {
   .about-page .about-page-index { gap: 10px 14px; }

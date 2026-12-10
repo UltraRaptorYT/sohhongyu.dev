@@ -71,10 +71,14 @@ const CAUGHT_TAUNTS = [
 ];
 
 export function CameraPlayground() {
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const mountedRef = useRef(false);
   const streamRef = useRef<MediaStream | null>(null);
   const handLandmarkerRef = useRef<HandLandmarkerType | null>(null);
+  const trackerPromiseRef = useRef<Promise<HandLandmarkerType> | null>(null);
+  const trackerGeneration = useRef(0);
+  const startingRef = useRef(false);
   const audioContextRef = useRef<AudioContext | null>(null);
   const grabArmed = useRef(false);
   const velocityRef = useRef<Point>({ x: -7, y: 4 });
@@ -96,6 +100,37 @@ export function CameraPlayground() {
   const [catchAnimation, setCatchAnimation] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
 
+  function prepareTracker() {
+    if (trackerPromiseRef.current) return trackerPromiseRef.current;
+    const generation = trackerGeneration.current;
+    const pending = (async () => {
+      const { FilesetResolver, HandLandmarker } = await import("@mediapipe/tasks-vision");
+      const vision = await FilesetResolver.forVisionTasks(VISION_WASM);
+      const create = (delegate: "GPU" | "CPU") => HandLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath: HAND_MODEL, delegate },
+        runningMode: "VIDEO",
+        numHands: 1,
+        minHandDetectionConfidence: 0.55,
+        minHandPresenceConfidence: 0.5,
+        minTrackingConfidence: 0.5,
+      });
+      let landmarker: HandLandmarkerType;
+      try { landmarker = await create("GPU"); }
+      catch { landmarker = await create("CPU"); }
+      if (!mountedRef.current || generation !== trackerGeneration.current) {
+        landmarker.close();
+        throw new Error("Camera game was closed");
+      }
+      handLandmarkerRef.current = landmarker;
+      return landmarker;
+    })();
+    trackerPromiseRef.current = pending;
+    void pending.catch(() => {
+      if (trackerPromiseRef.current === pending) trackerPromiseRef.current = null;
+    });
+    return pending;
+  }
+
   useEffect(() => {
     mountedRef.current = true;
     try {
@@ -109,11 +144,26 @@ export function CameraPlayground() {
     }
     setScoreLoaded(true);
     setSupported(Boolean(navigator.mediaDevices?.getUserMedia));
+    // Warm up near the playground, without requesting camera permission.
+    const section = sectionRef.current;
+    const observer = section && navigator.mediaDevices?.getUserMedia
+      ? new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            void prepareTracker().catch(() => {});
+            observer?.disconnect();
+          }
+        }, { rootMargin: "500px" })
+      : null;
+    if (section) observer?.observe(section);
     return () => {
+      observer?.disconnect();
       mountedRef.current = false;
+      trackerGeneration.current += 1;
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       handLandmarkerRef.current?.close();
+      handLandmarkerRef.current = null;
+      trackerPromiseRef.current = null;
       void audioContextRef.current?.close();
       if (tauntTimer.current) clearTimeout(tauntTimer.current);
     };
@@ -256,6 +306,8 @@ export function CameraPlayground() {
   }, [active, modelReady, trackerState]);
 
   async function startCamera() {
+    if (startingRef.current) return;
+    startingRef.current = true;
     setError("");
     const audio =
       audioContextRef.current ??
@@ -264,11 +316,13 @@ export function CameraPlayground() {
     if (audio?.state === "suspended") void audio.resume();
     if (!navigator.mediaDevices?.getUserMedia) {
       setSupported(false);
+      startingRef.current = false;
       return;
     }
 
     let stream: MediaStream | null = null;
     try {
+      const tracker = prepareTracker();
       stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: "user",
@@ -302,28 +356,9 @@ export function CameraPlayground() {
       setModelReady(false);
       setTrackerState("loading");
 
-      const { FilesetResolver, HandLandmarker } =
-        await import("@mediapipe/tasks-vision");
-      const vision = await FilesetResolver.forVisionTasks(VISION_WASM);
-      const createLandmarker = (delegate: "GPU" | "CPU") =>
-        HandLandmarker.createFromOptions(vision, {
-          baseOptions: { modelAssetPath: HAND_MODEL, delegate },
-          runningMode: "VIDEO",
-          numHands: 1,
-          minHandDetectionConfidence: 0.55,
-          minHandPresenceConfidence: 0.5,
-          minTrackingConfidence: 0.5,
-        });
-
-      let landmarker: HandLandmarkerType;
-      try {
-        landmarker = await createLandmarker("GPU");
-      } catch {
-        landmarker = await createLandmarker("CPU");
-      }
+      const landmarker = await tracker;
 
       if (streamRef.current !== stream) {
-        landmarker.close();
         return;
       }
       handLandmarkerRef.current = landmarker;
@@ -343,6 +378,8 @@ export function CameraPlayground() {
           ? "Camera access was blocked. Allow it in your browser settings, then try again."
           : "The hand tracker could not load. Check your connection and try again.",
       );
+    } finally {
+      startingRef.current = false;
     }
   }
 
@@ -367,8 +404,6 @@ export function CameraPlayground() {
   function pauseGame() {
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
-    handLandmarkerRef.current?.close();
-    handLandmarkerRef.current = null;
     setModelReady(false);
     grabArmed.current = false;
     setTrackerState("idle");
@@ -392,7 +427,7 @@ export function CameraPlayground() {
         : "Show your open hand to start chasing";
 
   return (
-    <section className="camera-demo" aria-labelledby="camera-demo-title">
+    <section ref={sectionRef} className="camera-demo" aria-labelledby="camera-demo-title">
       <div className="camera-demo-copy paper-note">
         <span className="camera-copy-mascot" aria-hidden="true">
           <Avatar size={76} />

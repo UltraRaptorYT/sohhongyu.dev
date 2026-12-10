@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./site.css";
 import "./paper-workshop.css";
+import "./scrapbook-motion.css";
 import { siteContent } from "./lib/site-content";
 import { Geist } from "next/font/google";
 import localFont from "next/font/local";

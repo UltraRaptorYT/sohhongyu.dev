@@ -21,8 +21,6 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const interactionHref = pathname === "/" ? "#camera-lab" : "/#camera-lab";
-  const eventBuildsHref = pathname === "/" ? "#event-builds" : "/#event-builds";
   const contactHref = pathname === "/" ? "#contact" : "/#contact";
 
   function current(href: string) {
@@ -71,8 +69,6 @@ export function SiteHeader() {
           }
         }}>
           {navigation.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)} onClick={() => setMenuOpen(false)}>{label}</Link>)}
-          <Link href={eventBuildsHref} onClick={() => setMenuOpen(false)}>Event builds</Link>
-          <Link href={interactionHref} onClick={() => setMenuOpen(false)}>Play</Link>
           <a href={contactHref} onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
       )}

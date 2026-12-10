@@ -1,12 +1,21 @@
 "use client";
 
 import { Hand, BookOpen } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CameraPlayground } from "./camera-playground";
 
+const mobileQuery = "(max-width: 700px)";
+function subscribeMobile(callback: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
 export function PlaygroundTabs() {
-  const [tab, setTab] = useState("catch");
+  const isMobile = useSyncExternalStore(subscribeMobile, () => window.matchMedia(mobileQuery).matches, () => false);
+  const [chosenTab, setTab] = useState<string | null>(null);
+  const tab = chosenTab ?? (isMobile ? "notebook" : "catch");
   return (
     <Tabs
       value={tab}

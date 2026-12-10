@@ -13,6 +13,12 @@ import { archiveProjects } from "../lib/project-archive";
 import { ProjectBookButton } from "./project-book-button";
 
 type Message = { role: "you" | "hong"; text: string };
+const CHAT_STORAGE_KEY = "portfolio-chat-history-v1";
+const CHAT_RATE_KEY = "portfolio-chat-rate-v1";
+const CHAT_MAX_MESSAGES = 20;
+const CHAT_TTL_MS = 24 * 60 * 60 * 1000;
+const CHAT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const CHAT_RATE_LIMIT = 12;
 
 const prompts = [
   "What have you built?",
@@ -71,6 +77,11 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
+  const [limitMessage, setLimitMessage] = useState("");
+  const requestTimes = useRef<number[]>([]);
+  const sending = useRef(false);
+  const skipRestoredWrite = useRef(true);
   const conversationId = useRef<string | null>(null);
   const [greeting, setGreeting] = useState("");
   const [thinking, setThinking] = useState(thinkingMessages[0]);
@@ -78,6 +89,34 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
   const lastThinkingRef = useRef(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const transcriptRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) ?? "null");
+      if (stored && typeof stored.savedAt === "number" && Date.now() - stored.savedAt < CHAT_TTL_MS && Array.isArray(stored.messages)) {
+        setMessages(stored.messages.filter((item: Message) => item && (item.role === "you" || item.role === "hong") && typeof item.text === "string" && item.text.length <= 4000).slice(-CHAT_MAX_MESSAGES));
+      } else {
+        localStorage.removeItem(CHAT_STORAGE_KEY);
+      }
+      const times: unknown = JSON.parse(localStorage.getItem(CHAT_RATE_KEY) ?? "[]");
+      if (Array.isArray(times)) requestTimes.current = times.filter((time): time is number => typeof time === "number" && time <= Date.now() && time > Date.now() - CHAT_RATE_WINDOW_MS).slice(-CHAT_RATE_LIMIT);
+    } catch {
+      // The chat still works if storage is unavailable or contains invalid data.
+    }
+    setHistoryLoaded(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (!historyLoaded || busy) return;
+    if (skipRestoredWrite.current) { skipRestoredWrite.current = false; return; }
+    try {
+      if (messages.length) localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), messages: messages.slice(-CHAT_MAX_MESSAGES) }));
+      else localStorage.removeItem(CHAT_STORAGE_KEY);
+    } catch { /* Keep the current conversation in memory. */ }
+  }, [messages, busy, historyLoaded]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -103,14 +142,24 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
 
   async function sendQuestion(value: string) {
     const clean = value.trim();
-    if (!clean || busy) return;
+    if (!clean || busy || sending.current || !historyLoaded) return;
+    const now = Date.now();
+    requestTimes.current = requestTimes.current.filter((time) => time > now - CHAT_RATE_WINDOW_MS && time <= now);
+    if (requestTimes.current.length >= CHAT_RATE_LIMIT) {
+      setLimitMessage("That’s a lot of questions! Please give me a few minutes before trying again.");
+      return;
+    }
+    sending.current = true;
+    requestTimes.current.push(now);
+    try { localStorage.setItem(CHAT_RATE_KEY, JSON.stringify(requestTimes.current)); } catch { /* Use the in-memory limit instead. */ }
+    setLimitMessage("");
     const nextThinking = (lastThinkingRef.current + 1 + Math.floor(Math.random() * (thinkingMessages.length - 1))) % thinkingMessages.length;
     lastThinkingRef.current = nextThinking;
     setThinking(thinkingMessages[nextThinking]);
     setQuestion("");
     setBusy(true);
     if (loggingAvailable && !conversationId.current) conversationId.current = crypto.randomUUID();
-    setMessages((current) => [...current, { role: "you", text: clean }, { role: "hong", text: "" }]);
+    setMessages((current) => [...current, { role: "you", text: clean }, { role: "hong", text: "" }].slice(-CHAT_MAX_MESSAGES) as Message[]);
     track("portfolio_chat_question", { topic: questionTopic(clean) });
     let answer = "";
     const updateAnswer = (text: string) => setMessages((current) => current.map((message, index) => index === current.length - 1 ? { ...message, text } : message));
@@ -121,6 +170,10 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question: clean, history: messages.slice(-6), conversationId: conversationId.current }),
         });
+        if (response.status === 429) {
+          answer = "That’s a lot of questions! Please give me a few minutes before trying again.";
+          updateAnswer(answer);
+        }
         if (response.ok && response.headers.get("content-type")?.includes("application/json")) {
           const data = (await response.json()) as { answer?: string };
           answer = data.answer?.trim() ?? "";
@@ -148,10 +201,11 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
       } catch {
         if (answer) answer += "\n\nThe answer was interrupted. Please try again.";
       }
-      if (!answer.trim()) answer = "Sorry, I can't reach the portfolio assistant right now. Please try again in a little while.";
+      if (!answer.trim()) answer = "Oops, my brain took a little break. Give me a moment and try again?";
       updateAnswer(answer);
     }
     setBusy(false);
+    sending.current = false;
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -163,11 +217,11 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
     <section ref={sectionRef} className="portfolio-chat-section" aria-labelledby="chat-heading">
       <div className="chat-side-intro">
         <h2 id="chat-heading">Curious about<br />a <em>build?<BrushUnderline /></em></h2>
-        <p>Ask my AI sidekick about my projects, how they work, or what I’m building next.</p>
+        <p>Chat with my AI about my projects, how they work, or what I’m building next.</p>
         <div className="chat-side-avatar" data-state={!greeting ? "waiting" : busy ? (messages.at(-1)?.text ? "speaking" : "thinking") : "idle"} aria-hidden="true"><Avatar size={160} /><InkRays /></div>
       </div>
       <div className="portfolio-chat paper-note">
-        <div className="chat-notebook-heading"><h3>Ask Hong Yu <Sparkles aria-hidden="true" /><BrushUnderline /></h3></div>
+        <div className="chat-notebook-heading"><h3>Ask Hong Yu AI <Sparkles aria-hidden="true" /><BrushUnderline /></h3></div>
 
       <div
         ref={transcriptRef}
@@ -175,11 +229,11 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
         aria-live="polite"
         aria-relevant="additions text"
       >
-        {greeting && <div className="chat-message chat-message-hong chat-welcome"><span>Hong Yu ✧</span><p>{greeting}</p></div>}
+        {greeting && <div className="chat-message chat-message-hong chat-welcome"><span>Hong Yu AI ✧</span><p>{greeting}</p></div>}
         {messages.map((message, index) => message.text && (
           <div className={`chat-message-group chat-message-group-${message.role}`} key={`${index}-${message.role}`}>
           <div className={`chat-message chat-message-${message.role}`}>
-            <span>{message.role === "you" ? "YOU" : "Hong Yu ✧"}</span>
+            <span>{message.role === "you" ? "YOU" : "Hong Yu AI ✧"}</span>
             {message.role === "hong" ? (
               <div className="chat-answer-markdown">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
@@ -220,9 +274,10 @@ export function PortfolioChat({ loggingAvailable = false }: { loggingAvailable?:
           maxLength={240}
           autoComplete="off"
         />
-        <Button type="submit" disabled={!question.trim() || busy}>Send <span aria-hidden="true">↗</span></Button>
+        <Button type="submit" disabled={!question.trim() || busy || !historyLoaded}>Send <span aria-hidden="true">↗</span></Button>
       </form>
-      {loggingAvailable && <p className="chat-save-notice">Chat messages are stored privately in Cloudflare D1 to help improve the chatbot and kept until deleted. Please avoid sharing sensitive information.</p>}
+      {limitMessage && <p className="chat-memory-notice" role="status">{limitMessage}</p>}
+      {messages.length > 0 && <p className="chat-memory-notice"><Button variant="link" type="button" className="chat-clear-history" disabled={busy} onClick={() => { setMessages([]); conversationId.current = null; }}>Clear this browser’s chat</Button></p>}
       {messages.length === 0 && <div className="chat-suggestions"><p>Or try one of these:</p><div className="chat-prompts" aria-label="Suggested questions">
         {prompts.map((prompt, index) => { const Icon = promptIcons[index]; return <Button variant="outline" key={prompt} type="button" onClick={() => sendQuestion(prompt)} disabled={busy}><Icon aria-hidden="true" />{prompt}</Button>; })}
       </div></div>}
