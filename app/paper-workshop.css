@@ -4756,8 +4756,9 @@ html[data-theme="dark"] .paper-workshop .portfolio-chat::after {
 .paper-workshop .portfolio-chat .chat-prompts button:hover:not(:disabled) { background: var(--paper-raised); border-color: var(--accent); }
 @media (max-width: 760px) {
   .paper-workshop .portfolio-chat-section { grid-template-columns: 1fr; }
-  .chat-side-intro { position: relative; padding-right: 110px; }
-  .chat-side-avatar { position: absolute; right: 0; bottom: 0; width: 95px; }
+  .chat-side-intro { position: relative; padding-right: 130px; }
+  /* Reserve room for the rotated avatar throughout its speaking animation. */
+  .chat-side-avatar { position: absolute; right: 20px; bottom: 0; width: 95px; }
   .chat-side-avatar > svg { right: 10px; }
   .chat-side-avatar img { width: 100%; height: auto; }
   .chat-side-intro > p { margin-top: 24px; }
