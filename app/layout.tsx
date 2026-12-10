@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   description: siteContent.seo.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Soh Hong Yu | Software, AI & Play",
-    description: "Useful software, playful experiments, and the stories behind them. Come explore the scrapbook.",
+    title: siteContent.seo.title,
+    description: siteContent.seo.description,
     url: "https://sohhongyu.dev",
     siteName: "Soh Hong Yu",
     locale: "en_SG",
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: "Soh Hong Yu | Software, AI & Play", description: "Useful software, playful experiments, and the stories behind them. Come explore the scrapbook." },
+  twitter: { card: "summary_large_image", title: siteContent.seo.title, description: siteContent.seo.description },
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     ],
     shortcut: "/favicon.ico?v=transparent",
     apple: {
-      url: "/apple-touch-icon.png?v=transparent",
+      url: "/apple-touch-icon-light.png",
       sizes: "180x180",
       type: "image/png",
     },

@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import sharp from "sharp";
 
 export const alt = "Soh Hong Yu's scrapbook portfolio: useful software and playful experiments.";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 export default async function OpenGraphImage() {
   const [mascot, heroName, paper, brush, mono, sans] = await Promise.all([
@@ -16,7 +17,7 @@ export default async function OpenGraphImage() {
     readFile(join(process.cwd(), "app", "fonts", "geist-regular-og.ttf")),
   ]);
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     <div
       style={{
         display: "flex",
@@ -139,4 +140,8 @@ export default async function OpenGraphImage() {
       ],
     },
   );
+  const jpeg = await sharp(Buffer.from(await image.arrayBuffer()))
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": contentType } });
 }
