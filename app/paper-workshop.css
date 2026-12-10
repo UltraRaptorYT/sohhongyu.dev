@@ -4765,9 +4765,27 @@ html[data-theme="dark"] .paper-workshop .portfolio-chat::after {
 }
 @media (max-width: 480px) {
   .paper-workshop .portfolio-chat .chat-prompts { grid-template-columns: 1fr; }
-  .paper-workshop .portfolio-chat { height: 700px; padding: 34px 24px 34px 52px; }
-  .paper-workshop .portfolio-chat .chat-project-card { display: grid; grid-template-columns: 22px minmax(0, 1fr); width: 100%; }
+  .paper-workshop .portfolio-chat { height: 700px; padding: 26px 12px 24px 30px; }
+  .paper-workshop .portfolio-chat::after,
+  html[data-theme="dark"] .paper-workshop .portfolio-chat::after {
+    border-image-width: 36px 24px 36px 30px;
+  }
+  .chat-notebook-heading { margin-bottom: 16px; }
+  .chat-notebook-heading h3 { padding-inline: 12px; font-size: 23px; }
+  .paper-workshop .portfolio-chat .chat-transcript { gap: 10px; }
+  .paper-workshop .portfolio-chat .chat-transcript:not(:empty) { margin-bottom: 8px; }
+  .paper-workshop .portfolio-chat .chat-message { max-width: 100%; padding: 10px 12px 12px; }
+  .paper-workshop .portfolio-chat .chat-message-you { max-width: 90%; }
+  .paper-workshop .portfolio-chat .chat-message p,
+  .paper-workshop .portfolio-chat .chat-answer-markdown { font-size: 19px; }
+  .paper-workshop .portfolio-chat .chat-project-card { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px 8px; width: 100%; padding: 10px 12px; }
+  .chat-project-card > svg { width: 18px; }
+  .chat-project-card strong { font-size: 20px; }
+  .chat-project-card p { font-size: 18px; }
   .chat-project-card .chat-project-open { grid-column: 2; justify-self: start; margin-left: 0; }
+  .paper-workshop .portfolio-chat .chat-form { padding: 4px; }
+  .paper-workshop .portfolio-chat .chat-form > svg { display: none; }
+  .paper-workshop .portfolio-chat .chat-form button { min-height: 44px; }
 }
 .paper-workshop .contact-actions {
   position: relative;

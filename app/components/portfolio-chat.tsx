@@ -9,7 +9,7 @@ import { BrushUnderline, InkRays } from "./paper-details";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Pencil, Laptop, Gamepad2, Sparkles, Users } from "lucide-react";
-import { archiveProjects } from "../lib/project-archive";
+import { mentionedProjects } from "../lib/chat-projects";
 import { ProjectBookButton } from "./project-book-button";
 
 type Message = { role: "you" | "hong"; text: string };
@@ -43,23 +43,6 @@ function projectCardDescription(project: { id: string; description: string }) {
   return `${excerpt}…`;
 }
 
-function mentionedProjects(text: string) {
-  const lower = text.toLocaleLowerCase();
-  return archiveProjects
-    .map((project) => ({
-      project,
-      position: lower.indexOf(project.name.toLocaleLowerCase()),
-    }))
-    .filter(({ project, position }) => {
-      if (position < 0) return false;
-      const before = lower[position - 1] ?? " ";
-      const after = lower[position + project.name.length] ?? " ";
-      return !/[\p{L}\p{N}]/u.test(before) && !/[\p{L}\p{N}]/u.test(after);
-    })
-    .sort((a, b) => a.position - b.position)
-    .slice(0, 2)
-    .map(({ project }) => project);
-}
 const greetings = [
   "Eh, you made it this far! Got a question for me?",
   "Hey there! Curious about a project? Ask away.",
@@ -393,7 +376,7 @@ export function PortfolioChat({
                   </div>
                   {message.role === "hong" &&
                     !(busy && index === messages.length - 1) &&
-                    mentionedProjects(message.text).map((project) => (
+                    mentionedProjects(message.text).slice(0, 2).map((project) => (
                       <div className="chat-project-card" key={project.id}>
                         <Sparkles aria-hidden="true" />
                         <div>
