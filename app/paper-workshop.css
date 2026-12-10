@@ -7151,6 +7151,17 @@ html[data-theme="dark"] .paper-workshop .weekend-note {
 .paper-workshop .camera-stage video {
   pointer-events: none;
 }
+@media (max-width: 600px) {
+  .paper-workshop .camera-stage.is-active {
+    min-height: 0;
+    aspect-ratio: var(--camera-aspect, 1.15);
+  }
+}
+.paper-workshop .camera-target {
+  width: clamp(44px, 15%, 72px);
+  height: auto;
+  aspect-ratio: 1;
+}
 .paper-workshop .camera-stage-placeholder {
   position: relative;
   z-index: 1;

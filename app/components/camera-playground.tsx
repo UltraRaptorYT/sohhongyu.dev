@@ -72,10 +72,13 @@ const CAUGHT_TAUNTS = [
 
 export function CameraPlayground() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const targetRef = useRef<HTMLSpanElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const mountedRef = useRef(false);
   const streamRef = useRef<MediaStream | null>(null);
   const handLandmarkerRef = useRef<HandLandmarkerType | null>(null);
+  const trackerCpuRef = useRef(false);
   const trackerPromiseRef = useRef<Promise<HandLandmarkerType> | null>(null);
   const trackerGeneration = useRef(0);
   const startingRef = useRef(false);
@@ -89,6 +92,7 @@ export function CameraPlayground() {
   const [supported, setSupported] = useState(true);
   const [error, setError] = useState("");
   const [modelReady, setModelReady] = useState(false);
+  const [videoAspect, setVideoAspect] = useState<number | null>(null);
   const [trackerState, setTrackerState] = useState<TrackerState>("idle");
   const [handPoints, setHandPoints] = useState<Point[]>([]);
   const [taunt, setTaunt] = useState("");
@@ -100,7 +104,7 @@ export function CameraPlayground() {
   const [catchAnimation, setCatchAnimation] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
 
-  function prepareTracker() {
+  function prepareTracker(forceCpu = false) {
     if (trackerPromiseRef.current) return trackerPromiseRef.current;
     const generation = trackerGeneration.current;
     const pending = (async () => {
@@ -110,13 +114,18 @@ export function CameraPlayground() {
         baseOptions: { modelAssetPath: HAND_MODEL, delegate },
         runningMode: "VIDEO",
         numHands: 1,
-        minHandDetectionConfidence: 0.55,
-        minHandPresenceConfidence: 0.5,
-        minTrackingConfidence: 0.5,
+        minHandDetectionConfidence: 0.4,
+        minHandPresenceConfidence: 0.4,
+        minTrackingConfidence: 0.4,
       });
       let landmarker: HandLandmarkerType;
-      try { landmarker = await create("GPU"); }
-      catch { landmarker = await create("CPU"); }
+      if (forceCpu) {
+        landmarker = await create("CPU");
+        trackerCpuRef.current = true;
+      } else {
+        try { landmarker = await create("GPU"); trackerCpuRef.current = false; }
+        catch { landmarker = await create("CPU"); trackerCpuRef.current = true; }
+      }
       if (!mountedRef.current || generation !== trackerGeneration.current) {
         landmarker.close();
         throw new Error("Camera game was closed");
@@ -195,7 +204,44 @@ export function CameraPlayground() {
         video.currentTime !== lastVideoTime &&
         timestamp - lastInferenceAt >= 33
       ) {
-        const result = landmarker.detectForVideo(video, timestamp);
+        let result;
+        try {
+          result = landmarker.detectForVideo(video, timestamp);
+        } catch {
+          if (!trackerCpuRef.current) {
+            const stream = streamRef.current;
+            landmarker.close();
+            handLandmarkerRef.current = null;
+            trackerPromiseRef.current = null;
+            setModelReady(false);
+            setTrackerState("loading");
+            void prepareTracker(true).then(() => {
+              if (mountedRef.current && stream && streamRef.current === stream) {
+                setModelReady(true);
+                setTrackerState("searching");
+              }
+            }).catch(() => {
+              if (mountedRef.current && stream && streamRef.current === stream) {
+                stream.getTracks().forEach((track) => track.stop());
+                streamRef.current = null;
+                setActive(false);
+                setTrackerState("idle");
+                setError("The hand tracker stopped. Try again or use another browser.");
+              }
+            });
+          } else {
+            landmarker.close();
+            handLandmarkerRef.current = null;
+            trackerPromiseRef.current = null;
+            streamRef.current?.getTracks().forEach((track) => track.stop());
+            streamRef.current = null;
+            setModelReady(false);
+            setActive(false);
+            setTrackerState("idle");
+            setError("The hand tracker stopped. Try again or use another browser.");
+          }
+          return;
+        }
         const hand = result.landmarks[0];
         const palm = hand && [hand[0], hand[5], hand[9], hand[13], hand[17]];
 
@@ -209,8 +255,8 @@ export function CameraPlayground() {
             video.videoWidth && video.videoHeight
               ? video.videoWidth / video.videoHeight
               : 4 / 3;
-          const visibleHeight = Math.min(1, stageAspect / sourceAspect);
-          const visibleWidth = Math.min(1, sourceAspect / stageAspect);
+          const visibleWidth = Math.min(1, stageAspect / sourceAspect);
+          const visibleHeight = Math.min(1, sourceAspect / stageAspect);
           const midpoint = {
             x: palm.reduce((sum, point) => sum + point.x, 0) / palm.length,
             y: palm.reduce((sum, point) => sum + point.y, 0) / palm.length,
@@ -273,8 +319,12 @@ export function CameraPlayground() {
       return;
     }
     if (!grabArmed.current) return;
-    if (Math.hypot(marker.x - target.x, marker.y - target.y) > HIT_RADIUS)
-      return;
+    const stage = stageRef.current;
+    const targetSize = targetRef.current?.getBoundingClientRect().width;
+    const nearTarget = stage && targetSize
+      ? Math.hypot((marker.x - target.x) * stage.clientWidth / 100, (marker.y - target.y) * stage.clientHeight / 100) <= targetSize / 2 + 25
+      : Math.hypot(marker.x - target.x, marker.y - target.y) <= HIT_RADIUS;
+    if (!nearTarget) return;
     grabArmed.current = false;
     showTaunt(CAUGHT_TAUNTS[score % CAUGHT_TAUNTS.length], true);
     playCatchSound();
@@ -340,6 +390,9 @@ export function CameraPlayground() {
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
+        if (videoRef.current.videoWidth && videoRef.current.videoHeight) {
+          setVideoAspect(videoRef.current.videoWidth / videoRef.current.videoHeight);
+        }
       }
       if (!mountedRef.current || streamRef.current !== stream) {
         stream.getTracks().forEach((track) => track.stop());
@@ -408,6 +461,7 @@ export function CameraPlayground() {
     grabArmed.current = false;
     setTrackerState("idle");
     setActive(false);
+    setVideoAspect(null);
     setMarker(null);
     setHandPoints([]);
     setTaunt("");
@@ -490,12 +544,16 @@ export function CameraPlayground() {
 
       <div className="camera-stage-wrap paper-note">
         <TapeAccent className="camera-tape" />
-        <div className={`camera-stage${active ? " is-active" : ""}`}>
+        <div ref={stageRef} className={`camera-stage${active ? " is-active" : ""}`} style={active && videoAspect ? { "--camera-aspect": String(videoAspect) } as CSSProperties : undefined}>
           <video
             ref={videoRef}
             autoPlay
             playsInline
             muted
+            onLoadedMetadata={(event) => {
+              const video = event.currentTarget;
+              if (video.videoWidth && video.videoHeight) setVideoAspect(video.videoWidth / video.videoHeight);
+            }}
             aria-label="Local mirrored camera preview"
           />
           <div className="camera-screen-controls">
@@ -561,6 +619,7 @@ export function CameraPlayground() {
           {active && (
             <>
               <span
+                ref={targetRef}
                 className="camera-target"
                 style={
                   { left: `${target.x}%`, top: `${target.y}%` } as CSSProperties

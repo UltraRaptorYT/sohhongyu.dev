@@ -347,6 +347,7 @@ export function PortfolioChat({
           aria-hidden="true"
         >
           <Avatar size={160} />
+          <InkRays />
         </div>
       </div>
       <div className="portfolio-chat paper-note">
@@ -365,7 +366,7 @@ export function PortfolioChat({
         >
           {greeting && (
             <div className="chat-message chat-message-hong chat-welcome">
-              <span>Hong Yu AI ✧</span>
+              <span>Hong Yu</span>
               <p>{greeting}</p>
             </div>
           )}
@@ -378,7 +379,7 @@ export function PortfolioChat({
                 >
                   <div className={`chat-message chat-message-${message.role}`}>
                     <span>
-                      {message.role === "you" ? "YOU" : "Hong Yu AI ✧"}
+                      {message.role === "you" ? "YOU" : "Hong Yu"}
                     </span>
                     {message.role === "hong" ? (
                       <div className="chat-answer-markdown">

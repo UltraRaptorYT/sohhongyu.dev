@@ -221,7 +221,10 @@ export async function POST(request: Request) {
                 ...history,
                 { role: "user", content: question },
               ],
-              max_tokens: 800,
+              // Reasoning tokens share the output budget with the final answer.
+              // The free router may select a reasoning model with thinking enabled.
+              max_tokens: useOpenRouter ? 1600 : 800,
+              ...(useOpenRouter ? { reasoning: { effort: "low" } } : {}),
               // SoCLaaS supports this OpenAI-compatible setting. Its Qwen model
               // otherwise spends part of the answer budget on hidden reasoning.
               ...(useSoclaas ? { reasoning_effort: "none" } : {}),
