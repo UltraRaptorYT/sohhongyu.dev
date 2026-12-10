@@ -1,0 +1,46 @@
+.lost-page { min-height: 100svh; padding: 28px clamp(24px, 4vw, 72px) 50px; color: #211a16; background: #f7ead8 url('/paper-grain.svg') repeat; font-family: var(--font-brush), cursive; overflow: hidden; }
+.lost-wordmark { display: inline-block; padding: 12px 28px; color: #211a16; background: #f3dec0; box-shadow: 0 5px 10px #6c4a2b24; font-size: clamp(1.5rem, 2.4vw, 2.2rem); transform: rotate(-3deg); text-decoration: none; }
+.lost-layout { max-width: 1550px; min-height: calc(100svh - 150px); margin: 0 auto; display: grid; grid-template-columns: minmax(190px, 1fr) minmax(380px, 1.65fr) minmax(230px, .9fr); align-items: center; gap: clamp(15px, 2vw, 40px); }
+.lost-explorer { position: relative; align-self: center; min-width: 0; }
+.lost-explorer .lost-illustration { position: relative; z-index: 1; width: min(100%, 360px); height: auto; transform: rotate(-5deg); filter: drop-shadow(0 6px 5px #30241c55); }
+.lost-question { position: absolute; top: -50px; right: 6%; width: 75px; height: 75px; display: grid; place-items: center; border: 4px solid #211a16; border-radius: 50%; background: #f9edda; font-size: 4rem; line-height: 1; transform: rotate(10deg); }
+.lost-map { position: relative; width: 150px; height: 112px; display: grid; place-items: center; margin: -5px 0 0 auto; color: #35271c; background: #edd2a5; border: 3px solid #30241c; transform: rotate(8deg); }
+.lost-map span { position: absolute; right: 24px; bottom: 14px; color: #c93629; font: bold 3rem/1 sans-serif; }
+.lost-signpost { display: grid; justify-items: start; gap: 5px; margin-top: 28px; }
+.lost-signpost a { min-width: 145px; padding: 4px 18px; color: #211a16; background: #efc47f; border: 3px solid #30241c; font-size: 1.4rem; text-decoration: none; transform: rotate(-3deg); }
+.lost-signpost a:nth-child(2) { transform: rotate(3deg); }
+.lost-signpost a:hover { background: #f8dcae; }
+.lost-message { text-align: center; }
+.lost-code { position: relative; color: #d93a2c; font-size: clamp(10rem, 20vw, 21rem); line-height: .85; letter-spacing: -.08em; transform: rotate(-5deg); text-shadow: 2px 4px 0 #ac2d25; }
+.lost-code::after { content: ''; position: absolute; inset: -2% -2% -5%; border: 3px solid #c33429; border-radius: 50%; transform: rotate(-7deg); }
+.lost-message h1 { position: relative; display: inline-block; margin: 8px 0 0; padding: 8px 28px; background: #f1dcb8; box-shadow: 0 5px 8px #62442c29; font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1; transform: rotate(-2deg); }
+.lost-description { margin: 38px 0 28px; font-size: clamp(1.6rem, 2.5vw, 2.5rem); line-height: 1.2; }
+.lost-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.lost-page .lost-actions [data-slot='button'] { min-height: 58px; height: auto; padding: 13px 22px; border: 2px solid #412b20; border-radius: 5px; font-family: inherit; font-size: clamp(1.25rem, 1.8vw, 1.8rem); box-shadow: 2px 3px 0 #412b20; transition: transform .2s, background-color .2s; }
+.lost-page .lost-actions .lost-home { color: #fff7e9; background: #c93024; border-color: #a9271e; }
+.lost-page .lost-actions .lost-projects { color: #211a16; background: #faeddc; }
+.lost-page .lost-actions [data-slot='button']:hover { transform: translateY(-3px); }
+.lost-page .lost-actions .lost-home:hover { background: #a9271e; }
+.lost-page .lost-actions .lost-projects:hover { background: #efd8b5; }
+.lost-page a:focus-visible, .lost-page button:focus-visible { outline: 3px solid #a9271e; outline-offset: 4px; }
+.lost-countdown { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 22px; font-family: var(--font-workshop-mono), monospace; font-size: .9rem; }
+.lost-countdown strong { font-variant-numeric: tabular-nums; }
+.lost-page .lost-countdown button { color: #92271e; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.lost-note { position: relative; align-self: center; padding: 30px clamp(20px, 2vw, 36px); background: #f1d7aa; box-shadow: 0 6px 12px #664c3033; transform: rotate(4deg); }
+.lost-tape { position: absolute; top: -15px; left: 34%; width: 35%; height: 35px; background: #dfac6caa; transform: rotate(4deg); }
+.lost-note h2 { display: inline-block; border-bottom: 3px solid #c93629; font-size: clamp(1.8rem, 2.5vw, 2.6rem); line-height: 1; }
+.lost-note ul { display: grid; gap: 15px; margin: 25px 0 0; padding: 0; list-style: none; font-size: clamp(1.25rem, 1.6vw, 1.7rem); line-height: 1.15; }
+.lost-note li { display: flex; align-items: baseline; gap: 12px; }
+.lost-note li::before { content: ''; flex: 0 0 19px; width: 19px; height: 19px; border: 2px solid #211a16; border-radius: 2px; }
+.lost-note li:last-child::before { content: '✓'; color: #c93629; font: bold 27px/14px sans-serif; }
+.lost-sparkle { position: absolute; right: -18px; bottom: -45px; color: #c93629; width: 38px; height: 38px; }
+html[data-theme='dark'] .lost-page { color: #f3e8d3; background: #1c1b19 url('/paper-grain-dark.svg') repeat; }
+html[data-theme='dark'] .lost-wordmark, html[data-theme='dark'] .lost-message h1, html[data-theme='dark'] .lost-note, html[data-theme='dark'] .lost-question { color: #211a16; }
+html[data-theme='dark'] .lost-explorer .lost-illustration { filter: drop-shadow(0 6px 6px #0009); }
+html[data-theme='dark'] .lost-code { color: #f05a4b; text-shadow: 2px 4px 0 #8c2721; }
+html[data-theme='dark'] .lost-code::after { border-color: #ef6557; }
+html[data-theme='dark'] .lost-page .lost-countdown button { color: #ff9d8d; }
+html[data-theme='dark'] .lost-page a:focus-visible, html[data-theme='dark'] .lost-page button:focus-visible { outline-color: #ff9d8d; }
+@media (max-width: 900px) { .lost-layout { grid-template-columns: 1fr 1.8fr; padding-top: 60px; } .lost-note { grid-column: 1 / -1; width: min(440px, 90%); margin: 30px auto 0; } }
+@media (max-width: 600px) { .lost-page { padding: 22px 22px 50px; } .lost-layout { display: flex; flex-direction: column; padding-top: 35px; gap: 30px; } .lost-explorer { order: 1; width: 170px; } .lost-explorer img { width: 150px; } .lost-question { top: -5px; right: -8px; width: 50px; height: 50px; font-size: 2.5rem; } .lost-map, .lost-signpost { display: none; } .lost-message { order: 2; width: 100%; } .lost-code { font-size: clamp(8rem, 35vw, 12rem); } .lost-message h1 { font-size: 3rem; } .lost-description { margin: 25px 0; } .lost-note { order: 3; margin-top: 15px; } .lost-break { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lost-page .lost-actions [data-slot='button'] { transition: none; } }

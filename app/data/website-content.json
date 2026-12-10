@@ -1,18 +1,17 @@
 {
   "identity": {
     "name": "Soh Hong Yu",
-    "handle": "UltraRaptorYT",
+    "handle": "UltraRaptor",
     "location": "Singapore",
     "headline": "AI & Software Engineer | NUS Computer Science | Builder",
     "tagline": "building things no one asked for",
-    "bio": "Computer Science student at NUS who likes turning annoying real-world problems into working software, AI systems and weird experiments."
+    "bio": "I study Computer Science at NUS. I like building software and AI tools that solve annoying problems, and funny, interactive tech that people can play with."
   },
   "now": {
     "education": "NUS Bachelor of Computing (Computer Science)",
     "minor": "Entrepreneurship",
     "programme": "C-Innovators",
-    "current_project": "FilmGram",
-    "current_role": "Programme and Partnerships Student Assistant, AI Singapore",
+    "current_role": "Program and Partnership Associate, AI Singapore",
     "open_to": "Summer 2027 software / AI internships",
     "current_role_status": "Starting October 2026"
   },
@@ -27,20 +26,18 @@
   },
   "about_copy": [
     "I build software when doing things manually starts getting annoying.",
-    "Most of my work sits somewhere between software engineering, AI systems, automation and 'wouldn't it be funny if...'.",
+    "I work on software, AI and automation, and I love building funny, interactive tech. A lot of my favourite ideas start with 'wouldn't it be funny if...'.",
     "I like building things end-to-end and seeing how real people react to them."
   ],
   "featured_projects": [
     {
-      "name": "FilmGram",
-      "id": "filmgram",
+      "name": "HouseCut",
+      "id": "housecut",
       "category": "AI + creative",
       "archive_category": "AI & automation",
       "year": 2026,
-      "status": "current",
       "one_liner": "An AI video editor for people who would rather build than edit.",
       "description": "A code-first AI video pipeline: turn a brief into a script, storyboard, editable composition, narration and final render.",
-      "highlight": "On the workbench now",
       "tech": ["TypeScript", "HyperFrames", "FFmpeg"],
       "github": "https://github.com/UltraRaptorYT/FilmGram",
       "website": null,
@@ -144,7 +141,7 @@
       "archive_category": "Tools",
       "year": 2024,
       "one_liner": "Cloud compliance tooling built during my GovTech software engineering stint.",
-      "description": "Cloud compliance dashboards and reverse-IaC tooling built with GovTech’s Cybersecurity Group.",
+      "description": "Cloud compliance dashboards and reverse-IaC tooling built with GovTech's Cybersecurity Group.",
       "highlight": "GovTech · CloudSCAPE",
       "tech": ["React", "Elasticsearch", "Kibana", "Terraform", "AWS", "Azure"],
       "github": null,
@@ -154,20 +151,20 @@
   "experience": [
     {
       "organisation": "AI Singapore",
-      "role": "Programme and Partnerships Student Assistant",
-      "period": "Oct 2026 – Sep 2027",
+      "role": "Program and Partnership Associate",
+      "period": "Oct 2026 - Sep 2027",
       "summary": "Supporting AI talent development, youth programmes, outreach, curriculum and gamified learning experiences."
     },
     {
-      "organisation": "GovTech Singapore",
+      "organisation": "Government Technology Agency",
       "role": "Software Engineer",
-      "period": "Apr 2023 – Jun 2024",
+      "period": "Apr 2023 - Jun 2024",
       "summary": "Built compliance dashboards and cloud tooling for CloudSCAPE in the Cybersecurity Group."
     },
     {
-      "organisation": "MOE",
+      "organisation": "Ministry of Education",
       "role": "Relief Corporate Support Officer + Web Developer",
-      "period": "Sep 2021 – Nov 2022",
+      "period": "Sep 2021 - Nov 2022",
       "summary": "Automated HR workflows with UiPath, Python and VBA, reducing processing time from about 3 hours to under 1 hour."
     }
   ],
@@ -175,13 +172,13 @@
     {
       "school": "National University of Singapore",
       "programme": "Bachelor of Computing (Computer Science)",
-      "period": "2026 –",
+      "period": "2026 -",
       "notes": ["Minor in Entrepreneurship", "C-Innovators Programme"]
     },
     {
       "school": "Singapore Polytechnic",
       "programme": "Diploma in Applied AI and Analytics",
-      "period": "2021 – 2024",
+      "period": "2021 - 2024",
       "notes": ["CGPA 3.97", "15 Distinctions", "Director's Honour Roll"]
     }
   ],
@@ -189,24 +186,24 @@
     {
       "organisation": "Singapore Youth AI",
       "role": "Advisor, previously Vice President",
-      "period": "2024 – present",
+      "period": "2024 - present",
       "scale": "700+ members"
     },
     {
       "organisation": "School of Computing Club, Singapore Polytechnic",
       "role": "President",
-      "period": "2022 – 2023"
+      "period": "2022 - 2023"
     },
     {
       "organisation": "SEED Community",
       "role": "President",
-      "period": "2022 – 2024",
+      "period": "2022 - 2024",
       "scale": "250+ members, 26 workshops"
     },
     {
       "organisation": "BW Monastery",
       "role": "Volunteer / youth and children's programmes",
-      "period": "2017 – present"
+      "period": "2017 - present"
     }
   ],
   "community_stats": [
@@ -228,14 +225,13 @@
       "2nd place / highly endorsed by judges",
       "L.A.R.P."
     ],
+    ["NUS Hack&Roll 2026", "Most Entertaining Hack", "Shape Up!"],
+    ["NUS Hack&Roll 2025", "Best Pre-University Hack", "Art-ificial Failure"],
     [
-      "OpenAI GPT-6 Astra Hackathon 2026",
-      "People's Choice Award · Top 6",
-      "Atelier"
+      "NUS Hack&Roll 2024",
+      "Best Pre-University Hack",
+      "A Brilliant Cobra Duel"
     ],
-    ["NUS Hack&Roll 2026", "Most Entertaining Hack", ""],
-    ["NUS Hack&Roll 2025", "Best Pre-University Hack", ""],
-    ["NUS Hack&Roll 2024", "Best Pre-University Hack", ""],
     ["PolyFinTech API Hackathon 2023", "Champion", "Singen"],
     ["Singapore FinTech Festival 2023", "1st Runner Up", ""],
     ["Batey Hackathon 2022", "Gold Winner", ""]
@@ -281,7 +277,7 @@
     "Contact"
   ],
   "seo": {
-    "title": "Soh Hong Yu — AI & Software Engineer",
+    "title": "Soh Hong Yu - AI & Software Engineer",
     "description": "Soh Hong Yu is a Computer Science student at NUS building software, AI systems, experiments and things nobody asked for."
   },
   "do_not_publish": [

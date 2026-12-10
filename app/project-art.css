@@ -12,7 +12,7 @@
   transform: rotate(-2deg);
   transition: transform 0.4s;
 }
-.project-filmgram:hover .film-editor {
+.project-housecut:hover .film-editor {
   transform: rotate(0) translateY(-3px);
 }
 .editor-titlebar {
@@ -1074,7 +1074,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-filmgram:hover .film-editor,
+  .project-housecut:hover .film-editor,
   .project-notebook:hover .notebook-page {
     transform: none;
   }

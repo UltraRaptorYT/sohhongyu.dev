@@ -1,424 +1,193 @@
 import { expect, test } from "@playwright/test";
-import sharp from "sharp";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import sharp from "sharp";
+import { archiveProjects } from "../app/lib/project-archive";
 
-test("workshop navigation and project dialogs work without browser errors", async ({
-  page,
-}) => {
+test("homepage introduces Hong Yu and opens the selected project cases", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page).toHaveTitle("Soh Hong Yu — AI & Software Engineer");
-  await expect(page.locator("body")).toHaveCSS(
-    "background-color",
-    "rgb(247, 247, 245)",
-  );
-  await page.getByRole("link", { name: "Enter workshop", exact: true }).click();
-  await expect(page).toHaveURL(/#workshop$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soh Hong Yu");
+  const mascot = page.getByRole("button", { name: "Make UltraRaptor react" });
+  await expect.poll(() => mascot.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await mascot.focus();
+  await page.keyboard.press("Enter");
+  await expect(mascot).toHaveAttribute("data-reacting", "true");
 
-  for (const name of ["FilmGram", "Enchanted Notebook", "L.A.R.P.", "PickMe"]) {
-    const trigger = page.getByRole("button", {
-      name: `View ${name} project`,
-      exact: true,
-    });
-    await trigger.click();
-    const dialog = page.getByRole("dialog", { name, exact: true });
-    await expect(dialog).toBeVisible();
-    await expect(
-      dialog.getByRole("heading", { name, exact: true }),
-    ).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).not.toBeVisible();
-    await expect(trigger).toBeFocused();
+  await page.getByRole("link", { name: "View my work" }).click();
+  await expect(page).toHaveURL(/#work$/);
+  const work = page.getByRole("region", { name: "Selected work" });
+  await expect(work.getByRole("article")).toHaveCount(4);
+  await expect(work.getByText("Concept diagram")).toHaveCount(3);
+  await work.getByRole("link", { name: "Overcooked IRL", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/overcooked$/);
+  await expect(page.locator("main")).toContainText("80+");
+  await page.getByRole("link", { name: "Return to this record in the index" }).click();
+  await expect(page).toHaveURL(/\/projects#overcooked$/);
+  await expect(page.locator("#overcooked")).toBeInViewport();
+  for (const [slug, stage] of [["housecut", "Narration"], ["larp", "Dependencies"], ["cloudscape", "Policy scan"]]) {
+    await page.goto(`/projects/${slug}`);
+    const workflow = page.getByRole("list", { name: "Workflow" });
+    await expect(workflow.getByText(stage, { exact: true })).toBeVisible();
+    await expect(page.getByText("Concept diagram", { exact: true })).toBeVisible();
   }
   expect(errors).toEqual([]);
 });
 
-test("command palette supports keyboard search, navigation, no results, and dismissal", async ({
-  page,
-}) => {
+test("search supports keyboard navigation, an empty result and focus restoration", async ({ page }) => {
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Open command palette" });
+  const trigger = page.getByRole("button", { name: "Open project and site search" });
   await trigger.focus();
   await page.keyboard.press("Control+k");
   const input = page.getByRole("combobox");
   await expect(input).toBeFocused();
-  await input.fill("experience");
-  await expect(page.getByRole("option")).toHaveCount(1);
-  await input.press("Enter");
-  await expect(page).toHaveURL(/#experience$/);
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await expect(page.locator("#experience")).toBeInViewport();
-
-  await page.keyboard.press("Meta+k");
   await input.fill("nothingmatches123");
-  await expect(
-    page.getByText("Nothing in this drawer.", { exact: false }),
-  ).toBeVisible();
+  await expect(page.getByRole("option")).toHaveCount(0);
   await input.press("ArrowDown");
   await input.press("Enter");
-  await expect(input).toBeVisible();
-  await input.fill("");
-  await input.press("ArrowUp");
-  await expect(page.getByRole("option", { selected: true })).toContainText(
-    "Random project",
-  );
-  await input.press("Enter");
-  await expect(page).toHaveURL(/#(filmgram|notebook|larp|pickme)$/);
+  await expect(input).toBeFocused();
+  await input.press("Escape");
+  await expect(trigger).toBeFocused();
 
   await trigger.click();
-  await page.keyboard.press("Escape");
-  await expect(trigger).toBeFocused();
+  await input.fill("enchanted notebook");
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/projects\/notebook$/);
 });
 
-test("modal focus is trapped and background click dismisses it", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "View FilmGram project", exact: true })
-    .click();
-  const dialog = page.getByRole("dialog", { name: "FilmGram", exact: true });
-  const close = dialog.getByRole("button", { name: "Close project details" });
-  await expect(close).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
-  await expect(dialog.getByRole("link", { name: /View source/ })).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(close).toBeFocused();
-  await page.mouse.click(5, 5);
-  await expect(dialog).not.toBeVisible();
-});
-
-test("hackathon stickers expand and the uploaded resume downloads unchanged", async ({
-  page,
-  request,
-}) => {
-  await page.goto("/");
-  const sticker = page.locator(".award-sticker").first();
-  const summary = sticker.locator("summary");
-  await summary.focus();
-  await page.keyboard.press("Enter");
-  await expect(sticker).toHaveAttribute("open", "");
-  await expect(sticker.getByText(/Singen\. Everyone built/)).toBeVisible();
-  await expect(
-    sticker.getByRole("link", { name: "Meet the build" }),
-  ).toHaveAttribute("href", "https://github.com/UltraRaptorYT/Singen");
-  await page.keyboard.press("Enter");
-  await expect(sticker).not.toHaveAttribute("open", "");
-  await page.getByRole("link", { name: "The resume version" }).click();
-  await expect(page).toHaveURL(/\/resume$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Soh Hong Yu",
-  );
-  await expect(
-    page.locator('iframe[title="Soh Hong Yu\'s uploaded resume"]'),
-  ).toHaveAttribute("src", "/resume/document");
-  const downloadEvent = page.waitForEvent("download");
-  await page
-    .getByRole("link", { name: "Download resume", exact: true })
-    .click();
-  const download = await downloadEvent;
-  expect(download.suggestedFilename()).toBe("Soh-Hong-Yu-Resume.pdf");
-  expect(await download.failure()).toBeNull();
-  const original = await readFile(
-    join(process.cwd(), "app/resume/SohHongYu_Resume_caa20260917.pdf"),
-  );
-  for (const [path, disposition] of [
-    ["/resume/download", "attachment"],
-    ["/resume/document", "inline"],
-  ]) {
-    const response = await request.get(path);
-    expect(response.status()).toBe(200);
-    expect(response.headers()["content-type"]).toContain("application/pdf");
-    expect(response.headers()["content-disposition"]).toContain(disposition);
-    expect((await response.body()).equals(original)).toBe(true);
-  }
-});
-
-test("mobile layout has no horizontal overflow and supports touch navigation", async ({
-  page,
-}, testInfo) => {
+test("homepage reflows, honours reduced motion and supports mobile navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [320, 390, 600, 768, 1024]) {
+  for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
-      ),
-      `overflow at ${width}px`,
-    ).toBe(true);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `overflow at ${width}px`).toBeLessThanOrEqual(width);
   }
+  await expect(page.locator("#build-loop ol li")).toHaveCount(4);
+  await page.getByRole("button", { name: "Make UltraRaptor react" }).click();
+  await expect(page.locator(".mascot-sticker img")).toHaveCSS("animation-name", "none");
+
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Open command palette" }).click();
-  await page.getByRole("combobox").fill("contact");
-  await page.getByRole("option").click();
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(menu.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("aria-current", "page");
+  await menu.getByRole("link", { name: "About & Resume", exact: true }).focus();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeFocused();
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await menu.getByRole("link", { name: "Contact", exact: true }).click();
+  await expect(page.getByRole("link", { name: "sohhongyu@gmail.com" })).toHaveAttribute("href", "mailto:sohhongyu@gmail.com");
   await expect(page).toHaveURL(/#contact$/);
-  await expect(page.locator("#contact")).toBeInViewport();
-  await expect(
-    page.locator("#contact").getByRole("link", { name: /Say hello/ }),
-  ).toHaveAttribute("href", "mailto:sohhongyu@gmail.com");
-  const dock = page.getByRole("navigation", { name: "Quick navigation" });
-  await expect(dock).toHaveAttribute("data-visible", "true");
-  await dock.getByRole("link", { name: "Work", exact: true }).click();
-  await expect(page.locator("#projects-heading")).toBeInViewport();
-  await page.goto("/");
-  await page.screenshot({
-    path: testInfo.outputPath("workshop-mobile.png"),
-    fullPage: true,
-  });
+  await expect(menu).toHaveCount(0);
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Switch to light mode" })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("content stays available without JavaScript", async ({ browser }) => {
+test("content and project links remain available without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:3100/");
+  await page.goto(baseURL!);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator("#projects")).toContainText("Enchanted Notebook");
-  await expect(
-    page.locator("#contact").getByRole("link", { name: /Say hello/ }),
-  ).toBeVisible();
+  await expect(page.locator("#work")).toContainText("HouseCut");
+  await page.getByRole("link", { name: "View all projects" }).click();
+  await expect(page.locator(".archive-record")).toHaveCount(archiveProjects.length);
+  await expect(page.locator("#dr-go")).toBeVisible();
   await context.close();
 });
 
-test("social metadata and desktop rendering are ready", async ({
-  page,
-  request,
-}, testInfo) => {
-  await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-    "content",
-    /opengraph-image/,
-  );
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    "href",
-    "https://sohhongyu.dev",
-  );
-  const image = await request.get("/opengraph-image");
-  expect(image.status()).toBe(200);
-  expect(image.headers()["content-type"]).toContain("image/png");
-  await page.screenshot({
-    path: testInfo.outputPath("workshop-desktop.png"),
-    fullPage: true,
-  });
+test("archive search, filters and deep links retain all public records", async ({ page }) => {
+  await page.goto("/projects?q=singen#overcooked");
+  const rows = page.locator(".archive-record");
+  await expect(rows).toHaveCount(archiveProjects.length);
+  await expect(page.locator("#overcooked")).toBeInViewport();
+  await expect(page.getByRole("status")).toContainText("Filters cleared to show the linked project.");
+  const search = page.getByRole("searchbox", { name: "Search the project archive" });
+  await search.fill("Whisper");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText("Live WebGPU Transcription");
+  await expect(page).toHaveURL(/q=Whisper/);
+  await expect(page).not.toHaveURL(/#overcooked$/);
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await page.getByRole("combobox", { name: "Year" }).selectOption("Undated");
+  await expect(rows).toHaveCount(3);
+  await expect(rows.last()).toContainText("RUBI Chatbot");
+  await search.fill("nothing matches this");
+  await expect(page.getByRole("heading", { name: "Nothing in this drawer." })).toBeVisible();
+  await page.getByRole("button", { name: /Show all .* projects/ }).click();
+  await expect(rows).toHaveCount(archiveProjects.length);
+
+  for (const [slug, name, href] of [
+    ["taskgoblin", "Telegram bot", "https://t.me/taskgoblin_launch_bot"],
+    ["unicorn-adventure", "Watch demo", "https://youtu.be/1NT2MHYKP7Q"],
+    ["medipill", "Admin console", "https://ultraraptoryt.github.io/SIP-Medication/"],
+  ]) {
+    await page.goto(`/projects/${slug}`);
+    await expect(page.getByRole("link", { name: new RegExp(name, "i") })).toHaveAttribute("href", href);
+  }
 });
 
-test("the uploaded avatar is used by the site and all browser icons", async ({
-  page,
-  request,
-}) => {
-  await page.goto("/");
-  const avatar = page.getByRole("img", {
-    name: "UltraRaptor, a red avatar with sunglasses and headphones",
-    exact: true,
-  });
-  await expect(avatar).toBeVisible();
-  await expect(avatar).toHaveJSProperty("complete", true);
-  expect(
-    await avatar.evaluate((image: HTMLImageElement) => image.naturalWidth),
-  ).toBeGreaterThan(0);
-  await expect(page.locator('link[rel="icon"][sizes="32x32"]')).toHaveAttribute(
-    "href",
-    "/favicon-32x32.png?v=transparent",
-  );
-  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
-    "href",
-    /apple-touch-icon\.png/,
-  );
-  for (const path of [
-    "/favicon.ico",
-    "/favicon-16x16.png",
-    "/favicon-32x32.png",
-    "/apple-touch-icon.png",
-    "/android-chrome-192x192.png",
-    "/android-chrome-512x512.png",
-    "/avatar.webp",
-  ]) {
+test("resume endpoints return the titled PDF with the correct dispositions", async ({ page, request }) => {
+  const document = await readFile(join(process.cwd(), "app/resume/SohHongYu_Resume_title.pdf"));
+  await page.goto("/resume");
+  await expect(page.getByRole("link", { name: "Open PDF" })).toHaveAttribute("href", "/resume/document");
+  for (const [path, disposition] of [["/resume/download", "attachment"], ["/resume/document", "inline"]]) {
     const response = await request.get(path);
-    expect(response.status(), path).toBe(200);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect(response.headers()["content-disposition"]).toContain(disposition);
+    expect(await response.body()).toEqual(document);
+  }
+});
+
+test("social image, icons and manifest resolve", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /https:\/\/sohhongyu\.dev\/?$/);
+  const og = await request.get("/opengraph-image");
+  expect(og.ok()).toBe(true);
+  expect(await sharp(await og.body()).metadata()).toMatchObject({ format: "png", width: 1200, height: 630 });
+  const manifest = await request.get("/site.webmanifest");
+  expect(manifest.ok()).toBe(true);
+  expect(await manifest.json()).toMatchObject({ short_name: "Soh Hong Yu", theme_color: "#f8eedc" });
+  for (const path of ["/favicon.ico", "/favicon-16x16.png", "/favicon-32x32.png", "/apple-touch-icon.png", "/android-chrome-192x192.png", "/android-chrome-512x512.png", "/avatar.webp"]) {
+    const response = await request.get(path);
+    expect(response.ok(), path).toBe(true);
     expect(response.headers()["content-type"], path).toMatch(/^image\//);
   }
-  const favicon = await (await request.get("/favicon.ico")).body();
-  expect(favicon.readUInt16LE(2)).toBe(1);
-  expect(favicon.readUInt16LE(4)).toBeGreaterThan(0);
-  const png = await (await request.get("/favicon-32x32.png")).body();
-  expect((await sharp(png).metadata()).hasAlpha).toBe(true);
-  expect((await sharp(png).stats()).channels[3].min).toBe(0);
-  await expect(page.locator(".wordmark .brand-avatar")).toHaveCSS(
-    "background-color",
-    "rgba(0, 0, 0, 0)",
-  );
 });
 
-test("the build sequence is driven by scroll and can be skipped", async ({
-  page,
-}, testInfo) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const sequence = page.locator("#build-loop");
-  await expect(sequence).toHaveClass(/sequence-enhanced/);
-  const range = await sequence.evaluate((element) => ({
-    top: element.getBoundingClientRect().top + window.scrollY,
-    distance: element.getBoundingClientRect().height - window.innerHeight,
-  }));
-  for (const [index, progress] of [0.08, 0.35, 0.64, 0.97].entries()) {
-    await page.evaluate(
-      ({ range, progress }) =>
-        window.scrollTo({
-          top: range.top + range.distance * progress,
-          behavior: "instant",
-        }),
-      { range, progress },
-    );
-    await expect(sequence).toHaveAttribute("data-step", String(index));
-    await expect(
-      page.locator('.sequence-steps [aria-current="step"]'),
-    ).toHaveCount(1);
-    await expect(page.locator(".sequence-sticky")).toBeInViewport();
+test("interior routes remain readable on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/projects", "/projects/larp", "/about", "/resume", "/booth", "/demo"]) {
+    const response = await page.goto(path);
+    expect(response?.ok(), path).toBe(true);
+    await expect(page.getByRole("heading", { level: 1 }), path).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(390);
   }
-  await expect(page.locator(".sequence-product")).toHaveCSS("opacity", "1");
-  await page.screenshot({
-    path: testInfo.outputPath("build-sequence-shipped.png"),
-  });
-  await page.getByRole("link", { name: "Skip to the things" }).click();
-  await expect(page).toHaveURL(/#experience$/);
-  await expect(page.locator("#experience-heading")).toBeInViewport();
-  await page.goto("/");
-  await page.screenshot({ path: testInfo.outputPath("hero-avatar.png") });
+  const notFound = await page.goto("/projects/missing-case");
+  expect(notFound?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("reduced motion and mobile show the complete process without pinning", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const sequence = page.locator("#build-loop");
-  await expect(sequence).not.toHaveClass(/sequence-enhanced/);
-  await expect(sequence).toHaveAttribute("data-step", "3");
-  await expect(page.locator(".sequence-sticky")).toHaveCSS(
-    "position",
-    "static",
-  );
-  await expect(page.locator(".sequence-product")).toHaveCSS("opacity", "1");
-  await expect(page.locator(".hero-portrait")).toHaveCSS("translate", "none");
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(sequence).not.toHaveClass(/sequence-enhanced/);
-  await expect(page.locator(".sequence-sticky")).toHaveCSS(
-    "position",
-    "static",
-  );
-  await expect(page.locator(".sequence-steps li")).toHaveCount(4);
-});
-
-test("resume-sourced facts are shown consistently on the homepage", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const experience = page.locator("#experience");
-  await expect(experience).toContainText("Apr 2023 → Jun 2024");
-  await expect(experience).toContainText("Cybersecurity Group");
-  await expect(experience).toContainText("Ministry of Education");
-  await expect(experience).toContainText("Sep 2021 → Nov 2022");
-  await expect(experience).toContainText("67%+");
-  await expect(page.locator("#about")).toContainText("3.97/4.00");
-  await expect(page.locator("#about")).toContainText(
-    "Aug 2026 → May 2030 (expected)",
-  );
-  await expect(page.locator("#pickme")).toContainText(
-    "Rezolve AI challenge winner",
-  );
-  await expect(page.locator("#pickme")).toContainText("FastAPI");
-  await expect(page.locator("#filmgram")).toContainText(
-    "code-first AI pipeline",
-  );
-  await expect(page.locator("#filmgram")).toContainText("Node.js");
-});
-
-test("project archive supports deep links, search, categories, years and reset", async ({
-  page,
-}, testInfo) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: /Built for actual humans/ }).click();
-  await expect(page).toHaveURL(/\/projects#overcooked$/);
-  await expect(page.locator("#overcooked")).toBeInViewport();
-  await expect(page.locator("#overcooked")).toContainText("80+");
-  await expect(
-    page
-      .locator("#overcooked")
-      .getByRole("link", { name: "Overcooked IRL source code" }),
-  ).toHaveAttribute("href", "https://github.com/UltraRaptorYT/Overcooked");
-  const totalProjects = await page.locator(".archive-row").count();
-  expect(totalProjects).toBeGreaterThan(50);
-  await page
-    .getByRole("searchbox", { name: "Search projects" })
-    .fill("Whisper");
-  await expect(page.locator(".archive-row")).toHaveCount(1);
-  await expect(page.locator(".archive-row")).toContainText(
-    "Live WebGPU Transcription",
-  );
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await page
-    .getByRole("button", { name: "Games & events", exact: true })
-    .click();
-  await page
-    .getByRole("combobox", { name: "Filter by year" })
-    .selectOption("2026");
-  await expect(page.locator(".archive-row")).toHaveCount(5);
-  await page.getByRole("searchbox").fill("nothing matches this");
-  await expect(
-    page.getByRole("heading", { name: "Nothing in this drawer." }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Show all projects" }).click();
-  await expect(page.locator(".archive-row")).toHaveCount(totalProjects);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/projects");
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true);
-  await page.screenshot({
-    path: testInfo.outputPath("project-archive-mobile.png"),
-  });
-});
-
-test("Beacons project links, grouped demos and undated entries are retained", async ({
-  page,
-}) => {
-  await page.goto("/projects");
-  await expect(
-    page.locator("#pickme").getByRole("link", { name: "Open PickMe project" }),
-  ).toHaveAttribute("href", "https://pickme-lifehack.vercel.app/");
-  await expect(page.locator("#pickme")).toContainText(
-    "Rezolve AI challenge winner",
-  );
-  await expect(
-    page
-      .locator("#taskgoblin")
-      .getByRole("link", { name: "TaskGoblin: Telegram bot" }),
-  ).toHaveAttribute("href", "https://t.me/taskgoblin_launch_bot");
-  await expect(
-    page
-      .locator("#unicorn-adventure")
-      .getByRole("link", { name: "A Unicorn's Adventure: Watch demo" }),
-  ).toHaveAttribute("href", "https://youtu.be/1NT2MHYKP7Q");
-  await expect(
-    page
-      .locator("#medipill")
-      .getByRole("link", { name: "MediPill: Admin console" }),
-  ).toHaveAttribute("href", "https://ultraraptoryt.github.io/SIP-Medication/");
-  await page
-    .getByRole("combobox", { name: "Filter by year" })
-    .selectOption("Undated");
-  await expect(page.locator(".archive-row")).toHaveCount(3);
-  await expect(
-    page.getByRole("heading", { name: "DR Go", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "RUBI Chatbot", exact: true }),
-  ).toBeVisible();
+test("booth retains its six builds, reel links and indexing exclusions", async ({ page, request }) => {
+  await page.route("https://www.instagram.com/reel/**", (route) => route.fulfill({ body: "Instagram reel" }));
+  await page.goto("/booth");
+  await expect(page.locator(".booth-record")).toHaveCount(6);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex,\s*nofollow/);
+  for (const id of ["DJk4E4DT5CR", "DKOyaWfpNL3"]) {
+    await expect(page.locator(`a[href="https://www.instagram.com/reel/${id}/"]`)).toBeAttached();
+  }
+  const reels = page.locator("#in-action iframe");
+  await expect(reels).toHaveCount(2);
+  await expect(reels.nth(0)).toHaveAttribute("src", "https://www.instagram.com/reel/DJk4E4DT5CR/embed/");
+  await expect(reels.nth(1)).toHaveAttribute("src", "https://www.instagram.com/reel/DKOyaWfpNL3/embed/");
+  await expect(reels.nth(0)).toHaveAttribute("loading", "eager");
+  await expect(reels.nth(1)).toHaveAttribute("loading", "eager");
+  const sitemap = await request.get("/sitemap.xml");
+  expect(await sitemap.text()).not.toContain("/booth");
 });

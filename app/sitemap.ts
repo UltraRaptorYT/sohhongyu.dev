@@ -1,17 +1,16 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const pages: MetadataRoute.Sitemap = [
     { url: "https://sohhongyu.dev", changeFrequency: "monthly", priority: 1 },
     {
       url: "https://sohhongyu.dev/projects",
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    {
-      url: "https://sohhongyu.dev/resume",
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
   ];
+  pages.push(
+    { url: "https://sohhongyu.dev/about", changeFrequency: "monthly", priority: 0.7 },
+  );
+  return pages;
 }

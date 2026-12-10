@@ -1,0 +1,18 @@
+[
+  { "id": "lifehack-pickme-2026", "event": "LifeHack · Rezolve AI Consumerism Challenge", "year": 2026, "result": "Challenge winner", "projectId": "pickme" },
+  { "id": "smu-larp-2026", "event": "SMU Legal-Tech Hackathon", "year": 2026, "result": "2nd place · highly endorsed by judges", "projectId": "larp" },
+  { "id": "hackroll-shape-up-2026", "event": "NUS Hack&Roll", "year": 2026, "result": "Most Entertaining Hack", "projectId": "shape-up" },
+  { "id": "hackroll-artificial-failure-2025", "event": "NUS Hack&Roll", "year": 2025, "result": "Best Pre-University Hack", "projectId": "artificial-failure" },
+  { "id": "hackroll-cobra-duel-2024", "event": "NUS Hack&Roll", "year": 2024, "result": "Best Pre-University Hack", "projectId": "cobra-duel" },
+  { "id": "ntu-intuition-2024", "event": "NTU iNTUition", "year": 2024, "result": "Best Pre-University Hack", "projectId": "shiok" },
+  { "id": "polyfintech-singen-2023", "event": "PolyFinTech API 100", "year": 2023, "result": "Generative AI category champion", "projectId": "singen" },
+  { "id": "fintech-festival-singen-2023", "event": "Singapore FinTech Festival", "year": 2023, "result": "1st Runner-Up", "projectId": "singen" },
+  { "id": "batey-shiok-2022", "event": "Batey Hackathon", "year": 2022, "result": "Gold Winner", "projectId": "shiok" },
+  { "id": "polyfintech-2022", "event": "PolyFinTech", "year": 2022, "result": "2nd place", "projectId": "portbonder" },
+  { "id": "rewired-reremote-2024", "event": "NUS ReWired", "year": 2024, "result": "1st runner-up", "projectId": "reremote" },
+  { "id": "edulearn-arcademy-2023", "event": "EduLearn / Innovate2Educate", "year": 2023, "result": "Champion", "projectId": "arcademy" },
+  { "id": "ideatecomm-silverlink-2023", "event": "IdeateCOMM", "year": 2023, "result": "Champion", "projectId": "silverlink" },
+  { "id": "dsac-brieck-2021", "event": "DSAC Holiday Challenge", "year": 2021, "result": "1st place", "projectId": "give-me-a-brieck" },
+  { "id": "fit-storyage-2021", "event": "FIT Hackathon", "year": 2021, "result": "Finalist", "projectId": "storyage" },
+  { "id": "deeptech-rubi-undated", "event": "DeepTech Mover", "year": 2021, "result": "1st runner-up", "projectId": "rubi" }
+]

@@ -2,7 +2,7 @@
 
 ## Primary source
 
-`app/resume/SohHongYu_Resume_caa20260917.pdf`, uploaded by Hong Yu.
+`app/resume/SohHongYu_Resume_caa20261124.pdf`, uploaded by Hong Yu.
 
 - NUS: Bachelor of Computing, Computer Science, August 2026 to May 2030.
 - Singapore Polytechnic: Applied Artificial Intelligence and Analytics diploma, April 2021 to April 2024; CGPA 3.97/4.00, 15 Distinctions, 7 As, Singapore Digital Scholarship and Director's Honour Roll.
@@ -12,9 +12,9 @@
 - L.A.R.P.: Localised Amendment Resilience Platform; document dependencies, human review, prioritisation, comparisons and AI diffs; Next.js, Cloudflare R2, LLMs.
 - PickMe: React, FastAPI, OpenAI API. Winner of the **Rezolve AI Consumerism Challenge**, not a claim of winning LifeHack overall.
 - Hack&Roll award names, PolyFinTech API 100 and Singapore FinTech Festival results.
-- President, Singapore Polytechnic School of Computing Club, 2022–2023.
+- President, Singapore Polytechnic School of Computing Club, 2022-2023.
 
-The original PDF is served byte-for-byte at `/resume/document` (inline) and `/resume/download` (attachment). `/resume` is a preview page, not a separately authored CV.
+The PDF served at `/resume/document` (inline) and `/resume/download` (attachment) is a copy of the original with its document title changed to “Resume | Soh Hong Yu”; its page content is unchanged. `/resume` redirects to the About page.
 
 ## Public project sources
 
@@ -46,6 +46,8 @@ Archive years follow the supplied brief/resume or the repository creation year w
 
 ## User-supplied information retained
 
+- Hong Yu linked BrainHack 2024 to EcoQuest, CloudHacks 2024 to Cosy, GeekOut 2022 to First Responder, and the 2024 AWS x Supabase Hackathon to Roomify. The supplied public repositories and demos are recorded in the project archive. The First Responder repository (`https://github.com/Geekout-Team-E/project-firstresponder`) returned 404 during review, so it is not exposed as a public link pending confirmation. The project name is inferred from the repository slug and needs confirmation.
+- Hong Yu confirmed that the 2021 DSAC Holiday Challenge and the Give Me a Brieck award refer to the same project; the award and project are displayed together. BrainHack 2026 was an AI challenge with no project. The PolyFinTech 2021 repository could not be found; its event remains listed without an unverified project link.
 - Current FilmGram work, Summer 2027 opportunity interest, volunteer since 13, occasional tank technician and the personal copy came from the original brief.
 - L.A.R.P.'s SMU LegalTech runner-up result and Agent Launchpad's description/stack came from the original brief. They are not independently established by the uploaded resume. No public project URL was located for L.A.R.P. or Agent Launchpad, so those entries use an email CTA.
 
@@ -64,7 +66,7 @@ Confirmed corrections and additions:
 - **Singen:** the HTML specifies the Generative AI category at PolyFinTech and connects the same project to the Singapore FinTech Festival first-runner-up result.
 - **ReRemote:** first runner-up at NUS ReWired 2024, with its supplied video link.
 - Additional project names, event captions and links from 2020 onward are retained conservatively. Where only a name/event is supplied, the entry does not invent a feature description or technology stack.
-- DR Go, RoboTech Chatbot and RUBI Chatbot have no confirmed project year in the visible captions or reviewed repository metadata; they are shown as undated.
+- DR Go was built for NTU iNTUition v9.0 in 2023, as confirmed by the event date supplied by Hong Yu. The project records date RUBI Chatbot and RoboTech Chatbot to 2021; Hong Yu's event list dates DeepTech Mover to 2021.
 
 ## Illustration disclosure
 

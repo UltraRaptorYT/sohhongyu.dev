@@ -1,3 +1,7 @@
+## UI components
+
+Build new interactive UI from the installed shadcn/ui components in `components/ui`, adding missing primitives with the shadcn CLI. Compose page-specific components around those primitives. Preserve semantic labels, keyboard access, visible focus, and reduced-motion behavior; verify the finished interaction because the library alone does not guarantee accessibility.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

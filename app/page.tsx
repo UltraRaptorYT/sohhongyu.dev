@@ -1,9 +1,35 @@
 import type { Metadata } from "next";
-import { Avatar } from "./components/avatar";
-import { Icon } from "./components/icons";
+import Link from "next/link";
+import {
+  Trophy,
+  Gavel,
+  Gamepad2,
+  Laptop,
+  Worm,
+  Medal,
+} from "lucide-react";
+import Image from "next/image";
+import { FaEnvelope, FaLinkedin, FaWandMagicSparkles, FaLaptopCode, FaTrophy, FaLightbulb } from "react-icons/fa6";
+import { PortfolioChat } from "./components/portfolio-chat";
+import { chatLoggingConfigured } from "./api/portfolio-chat/chat-log";
 import { ProjectShowcase } from "./components/project-showcase";
+import { PaperCover } from "./components/paper-cover";
+import {
+  BrushUnderline,
+  InkRays,
+  ScrapbookMarks,
+  ScrapbookStar,
+  TapeAccent,
+} from "./components/paper-details";
+import { PlaygroundTabs } from "./components/playground-tabs";
+import { EventBuilds } from "./components/event-builds";
+import { archiveProjects, type ArchiveProject } from "./lib/project-archive";
+import projectRecords from "./data/projects.json";
+import { ProjectBookButton } from "./components/project-book-button";
 import { siteContent } from "./lib/site-content";
-import "./folio.css";
+import { SiteFrame } from "./components/site-shell";
+import { CopyEmail } from "./components/copy-email";
+import { CountUp } from "./components/count-up";
 
 export const metadata: Metadata = {
   title: siteContent.seo.title,
@@ -11,363 +37,293 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const awardProject: Record<string, string> = {
+  PickMe: "pickme",
+  "L.A.R.P.": "larp",
+  "Shape Up!": "shape-up",
+  "Art-ificial Failure": "artificial-failure",
+  "A Brilliant Cobra Duel": "cobra-duel",
+  Singen: "singen",
+};
+
+const hackathonIcons = [Trophy, Gavel, Gamepad2, Laptop, Worm, Medal];
+
 export default function Home() {
   return (
-    <main className="folio" id="main">
-      <a className="folio-skip" href="#content">
-        Skip to content
-      </a>
-      <div className="folio-wrap">
-        <header className="folio-header">
-          <a
-            href="#top"
-            className="folio-wordmark"
-            aria-label="Hong Yu, back to top"
-          >
-            <span className="folio-monogram">
-              HY<span>✳</span>
-            </span>
-            <span>
-              {siteContent.identity.name.toUpperCase()}
-              <span className="wordmark-slash"> / </span>MAKES
-            </span>
-          </a>
-          <nav className="folio-nav" aria-label="Main navigation">
-            <a href="#work">
-              Work{" "}
-              <sup>
-                {String(siteContent.featured_projects.length).padStart(2, "0")}
-              </sup>
-            </a>
-            <a href="#story">The story</a>
-            <a href="#community">Side quests</a>
-            <a href="/resume">Resume</a>
-            <a href="#contact">
-              Contact <Icon name="arrow" />
-            </a>
-          </nav>
-        </header>
-
-        <div id="top" />
-        <section className="folio-hero" aria-labelledby="hero-heading">
-          <div className="hero-main-copy">
-            <p className="folio-label hero-label">
-              <i /> {siteContent.identity.name} / {siteContent.identity.handle}{" "}
-              · {siteContent.identity.location}
-            </p>
-            <h1 id="hero-heading">
-              I build things
-              <br />
-              that <em>should exist.</em>
-            </h1>
-            <p className="hero-deck">{siteContent.identity.bio}</p>
-            <div className="hero-links">
-              <a className="folio-button" href="#work">
-                See what I&apos;ve made <Icon name="arrow-down" />
-              </a>
-              <a
-                className="hero-text-link"
-                href={`mailto:${siteContent.links.email}`}
-              >
-                Or just say hi <Icon name="arrow" />
-              </a>
-            </div>
-          </div>
-          <div className="hero-side">
-            <div className="hero-orbit orbit-one" />
-            <div className="hero-orbit orbit-two" />
-            <span className="hero-sticker sticker-a">
-              {siteContent.identity.tagline}
-            </span>
-            <span className="hero-sticker sticker-b">SG / 01°17&apos;N</span>
-            <div className="hero-avatar-frame">
-              <Avatar
-                size={204}
-                eager
-                alt="UltraRaptor, Hong Yu's red mascot avatar"
+    <SiteFrame>
+      <main className="site-main paper-workshop" id="main" tabIndex={-1}>
+        <span className="anchor-alias" id="content" />
+        <PaperCover />
+        <ProjectShowcase projects={archiveProjects} />
+        <section
+          className="home-section experience-section"
+          id="experience"
+          aria-labelledby="experience-heading"
+        >
+          <span className="experience-doodles" aria-hidden="true">
+            <svg className="experience-doodle-star" viewBox="0 0 48 48">
+              <path
+                d="m24 3 4.5 14.5L44 18l-12 9.5 4 15L24 34 12 42.5l4-15L4 18l15.5-.5z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
               />
-              <span className="hero-avatar-caption">the human in the loop</span>
+            </svg>
+            <svg className="experience-doodle-loop" viewBox="0 0 180 70">
+              <path
+                d="M3 59c38-4 102-25 110-46 5-14-15-12-19 1-8 20 21 25 47 11 13-6 24-15 34-22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+          <header className="section-heading section-heading-wide">
+            <div>
+              <h2 id="experience-heading">
+                Built at{" "}
+                <em>
+                  work, too.
+                  <svg
+                    className="experience-heading-underline"
+                    viewBox="0 0 360 45"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M3 38C75 16 172 2 264 5c39 1 69 5 93 10l-14 3 10 3-13 2C248 7 124 18 8 43z"
+                    />
+                    <path
+                      d="M27 40C125 13 260 8 343 23M55 30C152 7 265 3 351 17"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <InkRays className="experience-heading-rays" />
+                </em>
+              </h2>
             </div>
-            <div className="hero-now-card">
-              <span className="now-card-top">
-                <i /> ON THE BENCH NOW
-              </span>
-              <strong>{siteContent.now.current_project}</strong>
-              <span>
-                A video-making pipeline that starts with a blank page.
-              </span>
-              <a href="#work" aria-label="See FilmGram in selected work">
-                <Icon name="arrow" />
-              </a>
-            </div>
-            <span className="hero-side-index">FIELD NOTES · 2026</span>
-          </div>
-          <div className="hero-bottomline">
-            <span className="hero-scroll-note">
-              <span>↓</span> A little further down
-            </span>
-            <div className="hero-availability">
-              <i /> Open to {siteContent.now.open_to}
-            </div>
+            <Link className="text-link" href="/about#experience">
+              Full experience notes ↗
+            </Link>
+          </header>
+          <div className="experience-records">
+            {siteContent.experience.map((entry, index) => (
+              <article className="experience-record" key={entry.organisation}>
+                <span className="experience-sequence">0{index + 1}</span>
+                <time>{entry.period}</time>
+                <div>
+                  <p>{entry.role}</p>
+                  <h3>
+                    {entry.organisation}
+                    <BrushUnderline className="experience-name-underline" />
+                    {index === 1 && (
+                      <InkRays className="experience-name-rays" />
+                    )}
+                  </h3>
+                  <p className="experience-summary">{entry.summary}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        <div id="content">
-          <div className="quick-facts" aria-label="Current focus">
+        <section
+          className="home-section weekend-section"
+          id="hackathons"
+          aria-labelledby="weekend-heading"
+        >
+          <ScrapbookStar />
+          <ScrapbookMarks />
+          <header className="section-heading section-heading-wide">
             <div>
-              <span>01 / STUDYING</span>
-              <strong>{siteContent.now.education}</strong>
-              <small>
-                Minor in {siteContent.now.minor} · {siteContent.now.programme}
-              </small>
+              <h2 id="weekend-heading">
+                Weekends well <em>spent.</em>
+              </h2>
+              <p className="weekend-intro">
+                A few sleepless nights and surprisingly good outcomes.
+              </p>
             </div>
-            <div>
-              <span>02 / NEXT UP</span>
-              <strong>{siteContent.now.current_role}</strong>
-              <small>{siteContent.now.current_role_status}</small>
+            <p className="weekend-note">
+              <Trophy aria-hidden="true" /> A collection of hackathons &amp;
+              results.
+            </p>
+            <Link className="text-link" href="/about#hackathons">
+              All hackathons + results ↗
+            </Link>
+          </header>
+          <div className="weekend-passes">
+            {siteContent.hackathons
+              .slice(0, 6)
+              .map(([event, result, project], index) => {
+                const id = project ? awardProject[project] : undefined;
+                const projectRecord = (projectRecords as ArchiveProject[]).find((entry) => entry.id === id);
+                const Doodle = hackathonIcons[index];
+                return (
+                  <article
+                    className="event-pass paper-note"
+                    key={`${event}-${result}-${project}`}
+                  >
+                    {index % 3 === 2 ? (
+                      <span className="paper-pin" aria-hidden="true" />
+                    ) : (
+                      <TapeAccent />
+                    )}
+                    <span className="event-pass-label">
+                      {event.toUpperCase()}
+                    </span>
+                    <strong>{result}</strong>
+                    <Doodle
+                      className="event-pass-doodle"
+                      aria-hidden="true"
+                      strokeWidth={1.8}
+                    />
+                    {projectRecord ? <ProjectBookButton project={projectRecord} label={project} className="event-pass-open" /> : project && <small>{project}</small>}
+                  </article>
+                );
+              })}
+          </div>
+        </section>
+
+        <section
+          className="human-note"
+          id="community"
+          aria-labelledby="human-heading"
+        >
+          <ScrapbookStar />
+          <ScrapbookMarks className="rotate-130" />
+          <span className="anchor-alias" id="story" />
+          <span className="anchor-alias" id="about" />
+          <div className="human-note-copy">
+            <h2 id="human-heading">
+              Make things
+              <br />
+              with <em>people.</em>
+            </h2>
+            <p>{siteContent.about_copy[2]}</p>
+            <p>
+              I like when software helps people do something they couldn't do as
+              easily before. That interest shows up in both product builds and
+              community work.
+            </p>
+            <Link className="text-link" href="/about">
+              More about me ↗
+            </Link>
+          </div>
+          <dl className="community-measures">
+            {siteContent.community_stats.map((stat) => (
+              <div className="paper-note" key={stat.credit}>
+                <TapeAccent />
+                <dt>{stat.credit}</dt>
+                <dd className="community-figure">
+                  <CountUp value={stat.figure} />
+                </dd>
+                <dd>{stat.copy}</dd>
+              </div>
+            ))}
+            <div className="paper-note">
+              <TapeAccent />
+              <dt>IN PERSON / EVENTS</dt>
+              <dd>
+                <Link href="/#event-builds">Beyond the screen ↗</Link>
+              </dd>
+              <dd>Games and installations built for actual rooms.</dd>
             </div>
+          </dl>
+        </section>
+
+        <EventBuilds />
+
+        <section
+          className="home-section interaction-section"
+          id="camera-lab"
+          aria-labelledby="interaction-heading"
+        >
+          <header className="section-heading section-heading-wide">
             <div>
-              <span>03 / MAKING</span>
-              <strong>{siteContent.now.current_project}</strong>
-              <small>AI · video · developer tools</small>
+              <h2 id="interaction-heading">
+                A portfolio you can <em className="play-heading-accent">play with.<BrushUnderline className="play-heading-brush" /></em>
+              </h2>
+            </div>
+            <p className="play-heading-note"><Gamepad2 aria-hidden="true" /><span>Pick something to play with.</span><InkRays className="play-note-rays" /></p>
+          </header>
+          <PlaygroundTabs />
+        </section>
+
+        <PortfolioChat loggingAvailable={chatLoggingConfigured()} />
+        <section
+          className="contact-section"
+          id="contact"
+          aria-labelledby="contact-heading"
+        >
+          <div className="contact-intro">
+            <h2 id="contact-heading">
+              Got a good
+              <br />
+              <em>problem?</em>
+            </h2>
+            <div className="contact-intro-note paper-note">
+              <p>
+                I'm always up for a chat about building, wild ideas, or figuring
+                things out.
+              </p>
+              <BrushUnderline className="contact-note-underline" />
+            </div>
+            <Image
+              className="contact-mascot"
+              src="/avatar.webp"
+              width={120}
+              height={120}
+              alt=""
+            />
+            <InkRays className="contact-intro-rays" />
+          </div>
+          <div className="contact-actions paper-note">
+            <TapeAccent />
+            <span className="contact-note-label">DROP A NOTE</span>
+            <div className="contact-methods">
+              <div className="contact-email-row">
+                <a
+                  className="contact-email"
+                  href={`mailto:${siteContent.links.email}`}
+                >
+                  <FaEnvelope aria-hidden="true" /> {siteContent.links.email}
+                </a>
+                <CopyEmail email={siteContent.links.email} />
+              </div>
+              <a
+                className="contact-linkedin"
+                href={siteContent.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FaLinkedin aria-hidden="true" /> Soh Hong Yu{" "}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="contact-topics">
+              <span>Let's talk about:</span>
+              <span>
+                Building things <FaWandMagicSparkles aria-hidden="true" />
+              </span>
+              <span>
+                Tech &amp; AI <FaLaptopCode aria-hidden="true" />
+              </span>
+              <span>
+                Hackathons <FaTrophy aria-hidden="true" />
+              </span>
+              <span>
+                Side ideas <FaLightbulb aria-hidden="true" />
+              </span>
             </div>
           </div>
-
-          <ProjectShowcase projects={siteContent.featured_projects} />
-
-          <section className="folio-section experience-section" id="experience">
-            <div className="folio-section-heading">
-              <div>
-                <p className="folio-label">02 / The work behind the work</p>
-                <h2>
-                  Where I&apos;ve put
-                  <br />
-                  my hands to it.
-                </h2>
-              </div>
-              <a className="quiet-link" href="/resume">
-                The full resume <Icon name="arrow" />
-              </a>
-            </div>
-            <div className="experience-list">
-              {siteContent.experience.map((entry, index) => (
-                <article className="experience-row" key={entry.organisation}>
-                  <span className="experience-index">0{index + 1}</span>
-                  <span className="experience-period">{entry.period}</span>
-                  <div>
-                    <p className="experience-role">{entry.role}</p>
-                    <h3>{entry.organisation}</h3>
-                    <p className="experience-summary">{entry.summary}</p>
-                  </div>
-                  <span className="experience-mark">↗</span>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="community-section" id="community">
-            <div className="community-heading">
-              <div>
-                <p className="folio-label">03 / Outside the terminal</p>
-                <h2>
-                  Build with people.
-                  <br />
-                  <em>Make a little noise.</em>
-                </h2>
-              </div>
-              <p>
-                Some of the best things I&apos;ve worked on started with a room
-                full of people and a slightly ridiculous idea.
-              </p>
-            </div>
-            <div className="community-grid">
-              {siteContent.community_stats.map((stat, index) => (
-                <div
-                  className={`community-feature ${index === 1 ? "community-feature-light" : ""}`}
-                  key={stat.credit}
-                >
-                  <span className="community-figure">
-                    {stat.figure.endsWith("+") ? (
-                      <>
-                        {stat.figure.slice(0, -1)}
-                        <span>+</span>
-                      </>
-                    ) : (
-                      stat.figure
-                    )}
-                  </span>
-                  <p>{stat.copy}</p>
-                  <span className="community-caption">{stat.credit}</span>
-                </div>
-              ))}
-              <div className="community-awards">
-                <span className="community-caption">
-                  A FEW WEEKENDS THAT GOT OUT OF HAND
-                </span>
-                <ul>
-                  {siteContent.hackathons
-                    .slice(0, 5)
-                    .map(([event, award, project]) => (
-                      <li key={`${event}-${award}`}>
-                        <span>{event}</span>
-                        <strong>
-                          {award}
-                          {project ? ` · ${project}` : ""}
-                        </strong>
-                      </li>
-                    ))}
-                </ul>
-                <div className="community-roles">
-                  {siteContent.leadership_community
-                    .filter((_, index) => index === 1 || index === 3)
-                    .map((role) => (
-                      <div key={role.organisation}>
-                        <strong>{role.organisation}</strong>
-                        <span>
-                          {role.role} · {role.period}
-                        </span>
-                      </div>
-                    ))}
-                </div>
-                <a href="/projects">
-                  More builds in the archive <Icon name="arrow" />
-                </a>
-              </div>
-            </div>
-          </section>
-
-          <section className="folio-section story-section" id="story">
-            <div className="story-aside">
-              <p className="folio-label">04 / A little context</p>
-              <div className="story-avatar">
-                <Avatar size={100} alt="Hong Yu's red UltraRaptor mascot" />
-              </div>
-              <p className="story-caption">
-                Soh Hong Yu
-                <br />
-                also answers to UltraRaptor.
-              </p>
-              <div className="education-stamp">
-                NUS ’30
-                <br />
-                <span>Singapore</span>
-              </div>
-            </div>
-            <div className="story-copy">
-              <h2>
-                Annoyance is a<br />
-                pretty good <em>starting point.</em>
-              </h2>
-              {siteContent.about_copy.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <div className="skills-block">
-                <span className="community-caption">
-                  THINGS I LIKE WORKING WITH
-                </span>
-                <div className="skill-tags">
-                  {siteContent.skills.interests.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="skills-block toolbox-block">
-                <span className="community-caption">ENGINEERING TOOLBOX</span>
-                <div className="skill-tags">
-                  {siteContent.skills.strong.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="education-line">
-                {siteContent.education.map((school) => (
-                  <div key={school.school}>
-                    <strong>{school.school}</strong>
-                    <span>
-                      {school.programme} · {school.period}
-                    </span>
-                    {school.notes.length > 0 && (
-                      <small>{school.notes.join(" · ")}</small>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="contact-section" id="contact">
-            <div>
-              <p className="folio-label">05 / Your turn</p>
-              <h2>
-                Have a good
-                <br />
-                <em>problem?</em>
-              </h2>
-              <p>
-                I&apos;m always up for a useful build, a fun collaboration, or
-                hearing what you&apos;re working on.
-              </p>
-            </div>
-            <div className="contact-actions">
-              <a
-                className="contact-email"
-                href={`mailto:${siteContent.links.email}`}
-              >
-                {siteContent.links.email}
-                <Icon name="arrow" />
-              </a>
-              <div className="social-links">
-                <a
-                  href={siteContent.links.github}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub <Icon name="arrow" />
-                </a>
-                <a
-                  href={siteContent.links.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  LinkedIn <Icon name="arrow" />
-                </a>
-                <a
-                  href={siteContent.links.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Instagram <Icon name="arrow" />
-                </a>
-                <a
-                  href={siteContent.links.tiktok}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  TikTok <Icon name="arrow" />
-                </a>
-                <a
-                  href={siteContent.links.youtube}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  YouTube <Icon name="arrow" />
-                </a>
-              </div>
-              <a className="resume-link" href="/resume">
-                Read / download resume <Icon name="arrow-down" />
-              </a>
-            </div>
-          </section>
-        </div>
-
-        <footer className="folio-footer">
-          <a href="#top">
-            {siteContent.identity.name.toUpperCase()} <span>✳</span>
-          </a>
-          <span>Made in Singapore, with a few side quests.</span>
-          <a href="#top">Back to top ↑</a>
-        </footer>
-      </div>
-    </main>
+        </section>
+      </main>
+    </SiteFrame>
   );
 }

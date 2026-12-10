@@ -1,0 +1,102 @@
+/* A personal scrapbook for the complete resume, complementing the home page. */
+.about-page {
+  --about-paper: var(--paper-raised);
+  --about-ink: var(--ink);
+}
+.about-page .page-intro {
+  position: relative;
+  padding: clamp(44px, 7vw, 100px) 0 clamp(35px, 5vw, 70px);
+}
+.about-page .section-label {
+  color: var(--ink-muted);
+  font: 12px/1.4 var(--workshop-mono);
+  letter-spacing: .08em;
+}
+.about-page .about-intro-grid {
+  grid-template-columns: 1fr minmax(300px, .95fr);
+  align-items: center;
+  gap: clamp(35px, 6vw, 100px);
+  margin-top: 28px;
+}
+.about-page .page-intro h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(72px, 8vw, 132px)/.88 var(--workshop-display);
+  letter-spacing: -.025em;
+}
+.about-page .page-intro h1 em { position: relative; display: inline-block; color: var(--accent); font-style: normal; }
+.about-name-underline { position: absolute; left: 2%; bottom: -15px; width: 92%; height: 17px; color: var(--accent); }
+.about-page .about-lede { position: relative; display: block; min-height: 220px; padding: 32px clamp(25px, 3vw, 42px) 55px; transform: rotate(-1deg); }
+.about-page .about-lede-label { color: var(--accent); font: 11px/1.4 var(--workshop-mono); letter-spacing: .08em; }
+.about-page .about-lede p { max-width: 37ch; margin: 14px 0 0; font: 400 clamp(20px, 1.9vw, 27px)/1.3 var(--workshop-display); }
+.about-page .about-lede .brand-avatar { position: absolute; right: -20px; bottom: -28px; width: 100px; height: 100px; padding: 0; border: 0; background: transparent; box-shadow: none; transform: rotate(8deg); }
+html[data-theme="dark"] .about-page .about-lede .brand-avatar { filter: drop-shadow(1px 0 0 #f2e5cf) drop-shadow(-1px 0 0 #f2e5cf) drop-shadow(0 1px 0 #f2e5cf) drop-shadow(0 -1px 0 #f2e5cf); }
+html[data-theme="dark"] .about-page .ink-button[data-slot="button"] { color: #211713; background: #f2e5cf; border-color: #f2e5cf; }
+html[data-theme="dark"] .about-page .ink-button-outline[data-slot="button"] { color: #f2e5cf; background: transparent; border-color: #d3c4a9; }
+html[data-theme="dark"] .about-page .ink-button[data-slot="button"]:hover { color: #fff7e9; background: #862b27; border-color: #862b27; }
+.about-page .about-intro-tape { position: absolute; top: -12px; left: 38%; width: 100px; z-index: 2; }
+.about-page .about-intro-rays { position: absolute; right: -16px; top: -12px; width: 32px; color: var(--accent); }
+.about-page .page-intro-note { margin-top: 38px !important; padding: 0; color: var(--ink-muted); font: 12px/1.5 var(--workshop-mono) !important; letter-spacing: .04em; }
+.about-page .about-resume-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.about-page .about-page-index { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: clamp(35px, 5vw, 60px); padding-top: 20px; border-top: 1px solid var(--rule); font: 12px/1.4 var(--workshop-mono); }
+.about-page-index > span { color: var(--accent); }
+.about-page-index a { color: var(--ink); text-underline-offset: 4px; }
+.about-page-index a:hover { color: var(--accent); }
+.about-page .detail-section { padding: clamp(55px, 7vw, 95px) 0; border-bottom: 1px solid var(--rule); }
+.about-page .section-heading { margin-bottom: clamp(30px, 4vw, 50px); }
+.about-page .section-heading h2 { color: var(--ink); font: 400 clamp(42px, 5vw, 70px)/.98 var(--workshop-display); letter-spacing: -.02em; }
+.about-page .section-heading h2 em { color: var(--accent); font-style: normal; }
+.about-page .section-aside-note { max-width: 28ch; color: var(--ink-muted); font: 13px/1.5 var(--workshop-mono); }
+.about-page .long-experience-list { display: grid; gap: 20px; }
+.about-page .long-experience { display: grid; grid-template-columns: minmax(125px, .3fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 45px); padding: clamp(28px, 3.5vw, 48px); border: 0; }
+.about-page .long-experience:last-child { border: 0; }
+.about-page .long-experience time, .about-page .education-record time, .about-page .community-records time { color: var(--accent); font: 12px/1.5 var(--workshop-mono); }
+.about-page .experience-role { display: inline-block; padding: 5px 9px; color: #271b12; background: #e9d4a6; font: 12px/1.3 var(--workshop-mono); }
+.about-page .long-experience h3 { margin: 12px 0 0; color: var(--ink); font: 400 clamp(29px, 3vw, 40px)/1.05 var(--workshop-display); letter-spacing: 0; }
+.about-page .long-experience > div > p { max-width: 75ch; margin-top: 10px; color: var(--ink); font-size: 15px; line-height: 1.6; }
+.about-page .long-experience ul, .about-page .education-record ul { margin-top: 18px; padding-left: 20px; color: var(--ink); font-size: 14px; line-height: 1.6; list-style: disc outside; }
+.about-page .long-experience li::marker, .about-page .education-record li::marker { color: var(--accent); }
+.about-page .education-records, .about-page .community-records { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border: 0; }
+.about-page .education-record, .about-page .community-records article { display: block; min-width: 0; min-height: 0; padding: clamp(26px, 3vw, 38px); border: 0; }
+.about-page .education-record:last-child { border: 0; }
+.about-page .education-record h3, .about-page .community-records h3 { margin: 15px 0 0; color: var(--ink); font: 400 clamp(24px, 2.4vw, 34px)/1.1 var(--workshop-display); }
+.about-page .education-record p, .about-page .community-records p { margin-top: 8px; color: var(--ink); font-size: 15px; }
+.about-page .community-records article > span { display: block; margin-top: 14px; color: var(--ink-muted); font: 12px/1.5 var(--workshop-mono); }
+.about-page .booth-related-link { display: inline-block; margin-top: 28px; color: var(--accent); font: 13px/1.4 var(--workshop-mono); text-underline-offset: 4px; }
+.about-page .award-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; border: 0; list-style: none; }
+.about-page .award-record { position: relative; isolation: isolate; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 16px; min-height: 150px; padding: 25px 30px; border: 0; }
+.about-page .award-record::before { content: ""; position: absolute; z-index: -1; inset: -3px; background: url('/experience-paper-strip.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px #3b281b44); pointer-events: none; }
+html[data-theme="dark"] .about-page .award-record::before { background-image: url('/experience-paper-strip-dark.webp'); filter: drop-shadow(0 3px 3px #0008); }
+.about-page .award-record-interactive { transition: transform .2s ease; }
+.about-page .award-record-interactive::before { transition: filter .2s ease; }
+.about-page .award-record-interactive:hover { transform: translateY(-3px); }
+.about-page .award-record-interactive:hover::before { filter: brightness(.97) drop-shadow(0 6px 5px #3b281b55); }
+html[data-theme="dark"] .about-page .award-record-interactive:hover::before { filter: brightness(1.2) drop-shadow(0 6px 5px #000a); }
+.about-page .award-record-interactive .hackathon-history-project::after { content: ""; position: absolute; inset: 0; cursor: pointer; }
+.about-page .award-record-interactive:has(.hackathon-history-project:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+.about-page .award-record-interactive .hackathon-history-project:focus-visible { outline: none; }
+.about-page .award-record time { align-self: start; padding: 6px; color: #271b12; background: #e9d4a6; text-align: center; font: 12px/1.2 var(--workshop-mono); }
+.about-page .award-record > div > span { color: var(--ink-muted); font: 11px/1.4 var(--workshop-mono); }
+.about-page .award-record h3 { margin: 8px 0; color: var(--ink); font: 400 clamp(22px, 2vw, 28px)/1.1 var(--workshop-display); }
+.about-page .award-stamp { display: none; }
+.about-page .hackathon-history { margin-top: 36px; padding: clamp(24px, 3vw, 40px); }
+.about-page .hackathon-history summary { cursor: pointer; }
+.about-page .hackathon-history-project { display: inline-block; padding: 4px 0; color: var(--accent); text-underline-offset: 4px; }
+.about-page .toolbox-columns { display: grid; grid-template-columns: .8fr 1.2fr; gap: 20px; }
+.about-page .toolbox-columns > div { padding: clamp(25px, 3vw, 38px); }
+.about-page .toolbox-columns h3 { color: var(--accent); font: 12px/1.4 var(--workshop-mono); letter-spacing: .08em; }
+.about-page .toolbox-columns ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.about-page .toolbox-columns li { padding: 7px 10px; color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; font: 13px/1.35 var(--workshop-mono); }
+@media (prefers-reduced-motion: reduce) { .about-page .award-record-interactive, .about-page .award-record-interactive::before { transition: none; } .about-page .award-record-interactive:hover { transform: none; } }
+@media (max-width: 760px) {
+  .about-page .about-intro-grid, .about-page .education-records, .about-page .community-records, .about-page .award-ledger, .about-page .toolbox-columns { grid-template-columns: 1fr; }
+  .about-page .about-intro-grid { gap: 40px; }
+  .about-page .page-intro h1 { font-size: clamp(70px, 15vw, 100px); }
+  .about-page .about-lede { margin-right: 18px; }
+  .about-page .long-experience { grid-template-columns: 1fr; gap: 12px; }
+  .about-page .award-record { min-height: 135px; }
+}
+@media (max-width: 420px) {
+  .about-page .about-page-index { gap: 10px 14px; }
+  .about-page .award-record { padding: 25px 20px; }
+}

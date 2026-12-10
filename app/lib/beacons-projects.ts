@@ -451,7 +451,7 @@ export const beaconsProjects: readonly ArchiveProject[] = [
   {
     id: "dr-go",
     name: "DR Go",
-    year: null,
+    year: 2023,
     category: "Tools",
     description: "A project for NTU iNTUition v9.0.",
     tech: [],
@@ -473,7 +473,7 @@ export const beaconsProjects: readonly ArchiveProject[] = [
   {
     id: "rubi",
     name: "RUBI Chatbot",
-    year: null,
+    year: 2021,
     category: "AI & automation",
     description: "A Smojo chatbot, first runner-up at DeepTech Mover.",
     tech: ["Smojo"],

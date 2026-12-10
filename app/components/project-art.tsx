@@ -12,12 +12,12 @@ export function FilmArt({ hero = false }: { hero?: boolean }) {
           <i />
           <i />
         </div>
-        <span>filmgram / a-weekend-well-spent</span>
+        <span>housecut / a-weekend-well-spent</span>
         <Icon name="spark" />
       </div>
       <div className="editor-toolbar">
         <span>
-          <b>f.</b> FilmGram
+          <b>h.</b> HouseCut
         </span>
         <span className="editor-export">Export ↗</span>
       </div>

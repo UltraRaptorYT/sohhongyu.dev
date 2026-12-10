@@ -1,257 +1,71 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Avatar } from "../components/avatar";
+import { LazyInstagramReel } from "../components/lazy-instagram-reel";
 import { Icon } from "../components/icons";
+import { SiteFrame } from "../components/site-shell";
 import { archiveProjects } from "../lib/project-archive";
-import styles from "./booth.module.css";
 
-const title = "Interactive Booths | Soh Hong Yu";
-const description =
-  "Six physical-digital event experiences, from immersive VR to interactive installations and multiplayer games. Watch the builds in action and try the demos.";
+const title = "Event Builds · Soh Hong Yu";
+const description = "Six physical-digital event experiences, from immersive VR and interactive installations to multiplayer games.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/booth" },
   robots: { index: false, follow: false },
-  openGraph: {
-    title,
-    description,
-    url: "/booth",
-    type: "website",
-  },
+  openGraph: { title, description, url: "/booth", type: "website" },
 };
 
 const booths = [
-  {
-    name: "VR Buddha",
-    category: "Immersive experience",
-    description:
-      "An immersive virtual experience built for live community engagement at Vesak Day 2024.",
-    interaction: "Step into a virtual world.",
-    projectId: "vr-buddha",
-  },
-  {
-    name: "Whack-the-Poison",
-    category: "Interactive game",
-    description:
-      "A Vesak Day 2025 game that brings event participants into a playful, interactive experience.",
-    interaction: "Play Whack the Poisons!",
-    projectId: "whack-the-poisons",
-  },
-  {
-    name: "NFC Lantern Booths",
-    category: "Physical installation",
-    description:
-      "Physical stations triggered through NFC-based interactions, connecting a simple tap to a digital response.",
-    interaction: "Tap to trigger an experience.",
-    projectId: null,
-  },
-  {
-    name: "Walking Lotus",
-    category: "Responsive installation",
-    description:
-      "An installation that changes colour through participant interaction, making the audience part of the display.",
-    interaction: "Your interaction changes the colour.",
-    projectId: null,
-  },
-  {
-    name: "Blow the Fire Away",
-    category: "Microphone interaction",
-    description:
-      "Microphone input translated into a responsive visual experience. A physical action becomes an on-screen reaction.",
-    interaction: "Blow into the microphone. See it respond.",
-    projectId: null,
-  },
-  {
-    name: "Multiplayer Event Game",
-    category: "Physical-digital game",
-    description:
-      "Overcooked IRL: an event game for 80+ youth participants across six physical stations, with timers, judging and live scoring.",
-    interaction: "Team up. Play together. Track the score.",
-    projectId: "overcooked",
-  },
+  { name: "VR Buddha", category: "Immersive experience", input: "Put on the VR headset.", response: "Step into a virtual world at Vesak Day 2024.", projectId: "vr-buddha" },
+  { name: "Whack-the-Poison", category: "Interactive game", input: "Join the Vesak Day 2025 game.", response: "Play an event game with the people around you.", projectId: "whack-the-poisons" },
+  { name: "NFC Lantern Booths", category: "Physical installation", input: "Tap an NFC station.", response: "The tap triggers a digital response.", projectId: null },
+  { name: "Walking Lotus", category: "Responsive installation", input: "Take part beside the installation.", response: "Participant interaction changes its colour.", projectId: null },
+  { name: "Blow the Fire Away", category: "Microphone interaction", input: "Blow toward the microphone.", response: "Microphone input changes the on-screen visual.", projectId: null },
+  { name: "Multiplayer Event Game", category: "Physical-digital game", input: "Play across six physical stations.", response: "A shared system handles timers, judging and live scores for 80+ youth participants.", projectId: "overcooked" },
 ] as const;
 
-const reels = ["DJk4E4DT5CR", "DKOyaWfpNL3"] as const;
+const reels = ["DJk4E4DT5CR", "DKOyaWfpNL3"];
 
 export default function BoothPage() {
   return (
-    <div className={`${styles.page} page-width`}>
-      <a className="skip-link" href="#booth-content">
-        Skip to content
-      </a>
-      <nav className={styles.topline} aria-label="Booth navigation">
-        <Link className="wordmark" href="/">
-          <Avatar eager />
-          <span>
-            hong yu<span className="accent">.</span>
-          </span>
-        </Link>
-        <a
-          className={styles.link}
-          href="https://beacons.ai/UltraRaptor"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          More on Beacons <Icon name="arrow" />
-        </a>
-      </nav>
-
-      <main id="booth-content">
-        <header className={styles.intro}>
-          <p className={styles.eyebrow}>Proof from prior builds</p>
-          <h1>
-            Beyond the screen.
-            <br />
-            <span>Into the booth.</span>
-          </h1>
-          <p className={styles.lede}>
-            Virtual worlds, responsive installations, and games that bring
-            people together. Six experiences built for real events and real
-            participants.
-          </p>
-          <div className={styles.introActions}>
-            <a className={styles.primaryLink} href="#in-action">
-              <Icon name="play" /> Watch them in action
-            </a>
-            <a className={styles.link} href="#experiences">
-              Explore the builds <Icon name="arrow-down" />
-            </a>
-          </div>
-          <div className={styles.introNote}>
-            <span className="status-dot" aria-hidden="true" />
-            Built for community events · Bespoke, non-commercial installations
-          </div>
+    <SiteFrame>
+      <main className="site-main booth-page secondary-page" id="main">
+        <span className="anchor-alias" id="booth-content" />
+        <header className="page-intro booth-intro">
+          <p className="section-label"><span>FIELD REPORT / BUILDS BEYOND THE SCREEN</span></p>
+          <h1>Into the<br /><em>event floor.</em></h1>
+          <p className="booth-lede">Virtual worlds, responsive installations, and games that bring people together. Six experiences built for real events and real participants.</p>
+          <a className="text-link" href="#in-action">SEE THE BUILDS IN ACTION ↓</a>
+          <span className="booth-note">COMMUNITY EVENTS / BESPOKE, NON-COMMERCIAL INSTALLATIONS</span>
         </header>
 
-        <section
-          id="in-action"
-          className={styles.section}
-          aria-labelledby="in-action-heading"
-        >
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>From the event floor</p>
-              <h2 id="in-action-heading">See the builds in action.</h2>
-            </div>
-            <p>Real moments from the experiences.</p>
-          </div>
-          <div className={styles.reelGrid}>
-            {reels.map((id, index) => (
-              <figure className={styles.reel} key={id}>
-                <iframe
-                  src={`https://www.instagram.com/reel/${id}/embed/`}
-                  title={`Event footage — Instagram reel ${index + 1}`}
-                  className={styles.reelEmbed}
-                  loading="lazy"
-                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-                <figcaption>
-                  <span>Event reel / 0{index + 1}</span>
-                  <a
-                    className={styles.link}
-                    href={`https://www.instagram.com/reel/${id}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open event reel ${index + 1} on Instagram`}
-                  >
-                    Open on Instagram <Icon name="arrow" />
-                  </a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className={styles.embedNote}>
-            If a reel doesn’t load here, use its “Open on Instagram” link to
-            watch.
-          </p>
+        <section className="detail-section booth-footage" id="in-action" aria-labelledby="footage-heading">
+          <header className="section-heading section-heading-wide"><div><span className="section-label"><span>01</span> FROM THE EVENT FLOOR</span><h2 id="footage-heading">Real moments from<br /><em>the builds.</em></h2></div></header>
+          <div className="event-reel-grid">{reels.map((id, index) => <LazyInstagramReel key={id} id={id} number={index + 1} />)}</div>
         </section>
 
-        <section
-          id="experiences"
-          className={styles.section}
-          aria-labelledby="experiences-heading"
-        >
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>The collection</p>
-              <h2 id="experiences-heading">Six ways to get involved.</h2>
-            </div>
-            <p>Explore the experiences. Try the available web demos.</p>
-          </div>
-          <div className={styles.projectGrid}>
+        <section className="detail-section" id="experiences" aria-labelledby="booth-experiences-heading">
+          <header className="section-heading section-heading-wide"><div><span className="section-label"><span>02</span> THE COLLECTION / SIX BUILDS</span><h2 id="booth-experiences-heading">Input. Response.<br /><em>People in the middle.</em></h2></div></header>
+          <ol className="booth-collection">
             {booths.map((booth, index) => {
-              const project = archiveProjects.find(
-                (entry) => entry.id === booth.projectId,
-              );
-
-              return (
-                <article className={styles.project} key={booth.name}>
-                  <div className={styles.projectTopline}>
-                    <span className={styles.number}>0{index + 1}</span>
-                    <span>{booth.category}</span>
-                  </div>
-                  <h3>{booth.name}</h3>
-                  <p className={styles.projectDescription}>
-                    {booth.description}
-                  </p>
-                  <p className={styles.interaction}>{booth.interaction}</p>
-                  <div className={styles.projectFooter}>
-                    {project?.website ? (
-                      <a
-                        className={styles.link}
-                        href={project.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Try ${booth.name} demo`}
-                      >
-                        Try the demo <Icon name="arrow" />
-                      </a>
-                    ) : (
-                      <span className={styles.physicalLabel}>
-                        <Icon name="spark" /> In-person experience
-                      </span>
-                    )}
-                    {project?.github && (
-                      <a
-                        className={styles.sourceLink}
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${booth.name} source on GitHub`}
-                      >
-                        <Icon name="github" /> Source
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
+              const project = booth.projectId ? archiveProjects.find((entry) => entry.id === booth.projectId) : null;
+              return <li className="booth-record" key={booth.name}>
+                <span className="booth-record-no">0{index + 1}</span>
+                <div className="booth-record-title"><span>{booth.category}</span><h3>{booth.name}</h3></div>
+                <div className="booth-mechanism"><div><span>INPUT</span><p>{booth.input}</p></div><i aria-hidden="true">↓</i><div><span>RESPONSE</span><p>{booth.response}</p></div></div>
+                <div className="booth-record-links">
+                  {project?.website && <a href={project.website} target="_blank" rel="noreferrer">Try the demo <Icon name="arrow" /></a>}
+                  {project?.github && <a href={project.github} target="_blank" rel="noreferrer">Source <Icon name="github" /></a>}
+                  {project && <Link href={`/projects?project=${project.id}`}>View project ↗</Link>}
+                  {!project && <span>IN-PERSON INSTALLATION</span>}
+                </div>
+              </li>;
             })}
-          </div>
+          </ol>
         </section>
-
-        <aside className={styles.buildNote}>
-          <p className={styles.eyebrow}>
-            Different experiences. Shared building blocks.
-          </p>
-          <h2>Physical input. Digital response. People at the centre.</h2>
-          <p>
-            These bespoke, non-commercial event installations share a common set
-            of components: sensing, state, scoring, triggers, displays, and
-            measurement.
-          </p>
-        </aside>
+        <aside className="booth-closing-note"><span>SHARED PATTERN / READ THE ROOM</span><h2>Physical input.<br /><em>Digital response.</em></h2><p>Different experiences, a common interest in building things that invite people to take part.</p></aside>
       </main>
-
-      <footer className={styles.footer}>
-        <span>A collection of hands-on builds by Soh Hong Yu.</span>
-        <Link className={styles.link} href="/">
-          Back to the workshop <Icon name="arrow" />
-        </Link>
-      </footer>
-    </div>
+    </SiteFrame>
   );
 }

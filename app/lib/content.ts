@@ -8,22 +8,31 @@ export const links = {
 };
 
 export const resume = {
-  sourceFile: "SohHongYu_Resume_caa20260917.pdf",
+  sourceFile: "SohHongYu_Resume_title.pdf",
   downloadName: "Soh-Hong-Yu-Resume.pdf",
   downloadUrl: "/resume/download",
   documentUrl: "/resume/document",
-  updated: "September 2026",
+  updated: "November 2026",
 } as const;
 
 export const experience = [
   {
-    company: "GovTech Singapore",
+    company: "AI Singapore",
+    team: null,
+    role: "Program and Partnership Associate",
+    dates: "Oct 2026 → Oct 2026",
+    summary: "Program and Partnership Associate at AI Singapore.",
+    points: [],
+    tech: [],
+  },
+  {
+    company: "Government Technology Agency",
     team: "Cybersecurity Group",
     role: "Software Engineer",
     dates: "Apr 2023 → Jun 2024",
     summary: "Built cloud-security dashboards and reverse-IaC tooling.",
     points: [
-      "Aggregated AWS and Azure security findings in React and Elasticsearch dashboards for IM8 and CloudSCAPE compliance analysis.",
+      "Aggregated AWS and Azure security findings in React and Elasticsearch dashboards for cloud compliance analysis across government environments.",
       "Integrated Terraformer into an automated pipeline that turns deployed cloud resources into Terraform for security-policy scanning.",
     ],
     tech: [
@@ -62,7 +71,7 @@ export const education = [
     dates: "Apr 2021 → Apr 2024",
     details: [
       "CGPA 3.97/4.00 · 15 Distinctions · 7 As",
-      "Singapore Digital Scholarship · Director’s Honour Roll",
+      "Singapore Digital Scholarship · Director's Honour Roll",
     ],
   },
 ] as const;
@@ -84,26 +93,26 @@ export type Project = {
 };
 
 export const projects: Project[] = siteContent.featured_projects.map(
-  (project, index) => ({
-    id: project.id,
-    name: project.name,
-    number: String(index + 1).padStart(2, "0"),
-    label:
-      project.highlight ??
-      (project.status === "current" ? "CURRENTLY ON THE WORKBENCH" : "PROJECT"),
-    displayLabel: project.highlight ?? project.category,
-    year: project.year,
-    archiveCategory: project.archive_category as Project["archiveCategory"],
-    description: project.one_liner,
-    detail: project.description ?? project.one_liner,
-    tech: project.tech ?? project.tags ?? [],
-    status:
-      project.status === "current"
-        ? "In progress"
-        : (project.highlight ?? "Project"),
-    github: project.github ?? null,
-    website: project.website ?? null,
-  }),
+  (project, index) => {
+    const isCurrent = "status" in project && project.status === "current";
+    return {
+      id: project.id,
+      name: project.name,
+      number: String(index + 1).padStart(2, "0"),
+      label:
+        project.highlight ??
+        (isCurrent ? "CURRENTLY ON THE WORKBENCH" : "PROJECT"),
+      displayLabel: project.highlight ?? project.category,
+      year: project.year,
+      archiveCategory: project.archive_category as Project["archiveCategory"],
+      description: project.one_liner,
+      detail: project.description ?? project.one_liner,
+      tech: project.tech ?? project.tags ?? [],
+      status: isCurrent ? "In progress" : (project.highlight ?? "Project"),
+      github: project.github ?? null,
+      website: project.website ?? null,
+    };
+  },
 );
 
 export const awards = [
@@ -123,7 +132,7 @@ export const awards = [
     symbol: "medal",
     detail:
       "Singen. First runner-up at Singapore FinTech Festival 2023, following its Generative AI category win at PolyFinTech API 100.",
-    href: "/projects#singen",
+    href: "/#singen",
   },
   {
     award: "Best Pre-University Hack",
@@ -132,7 +141,7 @@ export const awards = [
     symbol: "bolt",
     detail:
       "A Brilliant Cobra Duel. Best Pre-University Hack at NUS Hack&Roll 2024.",
-    href: "/projects#cobra-duel",
+    href: "/#cobra-duel",
   },
   {
     award: "Best Pre-University Hack",
@@ -141,7 +150,7 @@ export const awards = [
     symbol: "bolt",
     detail:
       "Art-ificial Failure. Best Pre-University Hack at NUS Hack&Roll 2025.",
-    href: "/projects#artificial-failure",
+    href: "/#artificial-failure",
   },
   {
     award: "Most Entertaining Hack",
@@ -150,7 +159,7 @@ export const awards = [
     symbol: "spark",
     detail:
       "Shape Up! Most Entertaining Hack at NUS Hack&Roll 2026. Sometimes the goal is to make the room have a good time.",
-    href: "/projects#shape-up",
+    href: "/#shape-up",
   },
   {
     award: "Challenge winner",
