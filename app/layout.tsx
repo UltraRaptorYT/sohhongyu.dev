@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   description: siteContent.seo.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: siteContent.seo.title,
-    description: siteContent.seo.description,
+    title: "Soh Hong Yu | Software, AI & Play",
+    description: "Useful software, playful experiments, and the stories behind them. Come explore the scrapbook.",
     url: "https://sohhongyu.dev",
     siteName: "Soh Hong Yu",
     locale: "en_SG",
     type: "website",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", title: "Soh Hong Yu | Software, AI & Play", description: "Useful software, playful experiments, and the stories behind them. Come explore the scrapbook." },
   manifest: "/site.webmanifest",
   icons: {
     icon: [

@@ -2,43 +2,141 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Soh Hong Yu with the red UltraRaptor mascot. Building things no one asked for.";
+export const alt = "Soh Hong Yu's scrapbook portfolio: useful software and playful experiments.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const [avatar, brush] = await Promise.all([
-    readFile(join(process.cwd(), "public", "Profile Photo without Background.png")),
+  const [mascot, heroName, paper, brush, mono, sans] = await Promise.all([
+    readFile(join(process.cwd(), "app", "og-portrait.png")),
+    readFile(join(process.cwd(), "app", "og-hero-name.png")),
+    readFile(join(process.cwd(), "app", "og-paper-background.jpg")),
     readFile(join(process.cwd(), "app", "fonts", "caveat-brush-og.woff")),
+    readFile(join(process.cwd(), "app", "fonts", "ibm-plex-mono-regular-og.ttf")),
+    readFile(join(process.cwd(), "app", "fonts", "geist-regular-og.ttf")),
   ]);
+
   return new ImageResponse(
-    <div style={{ display: "flex", width: "100%", height: "100%", padding: "54px 74px", background: "#f8eedc", color: "#191510" }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-        <span style={{ fontSize: 26, letterSpacing: 1 }}>sohhongyu.dev</span>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 28, fontFamily: "Caveat Brush", fontSize: 146, lineHeight: .81, transform: "rotate(-5deg)" }}>
-          <span>Soh</span>
-          <span style={{ marginLeft: 32 }}>Hong Yu</span>
-        </div>
-        <svg width="505" height="32" viewBox="0 0 505 32" style={{ marginLeft: 21, marginTop: 5 }}>
-          <path d="M3 22C150 7 336 2 502 2l-8 5 10 5-19 5C322 14 168 21 9 30l10-5z" fill="#e62326" />
-        </svg>
-        <span style={{ marginTop: 16, fontSize: 29 }}>Building things no one asked for.</span>
-        <span style={{ marginTop: 15, color: "#5b493a", fontSize: 20 }}>AI + Software Engineer / NUS Computer Science</span>
+    <div
+      style={{
+        display: "flex",
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        background: "#f2e7d2",
+        color: "#211a16",
+        overflow: "hidden",
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`data:image/jpeg;base64,${paper.toString("base64")}`} width={1200} height={630} alt="" style={{ position: "absolute", inset: 0 }} />
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 62,
+          top: 48,
+          padding: "8px 17px",
+          background: "#e5d0a6",
+          color: "#251c17",
+          fontFamily: "Caveat Brush",
+          fontSize: 27,
+          transform: "rotate(-3deg)",
+        }}
+      >
+        sohhongyu.dev
       </div>
-      <div style={{ position: "absolute", display: "flex", right: 99, top: 159, width: 330, height: 311, background: "#d3b68b", transform: "rotate(10deg)" }} />
-      <div style={{ position: "absolute", display: "flex", right: 186, top: 139, width: 260, height: 322, background: "#d84c3c", transform: "rotate(-15deg)" }} />
-      <div style={{ position: "absolute", display: "flex", right: 70, top: 108, width: 385, height: 393, alignItems: "center", justifyContent: "center", border: "12px solid #fff7e9", borderRadius: 124, background: "#ead7b4", transform: "rotate(7deg)" }}>
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 20,
+          top: 82,
+          width: 490,
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`data:image/png;base64,${heroName.toString("base64")}`}
+          width={490}
+          alt=""
+        />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          left: 50,
+          top: 390,
+          width: 460,
+          flexDirection: "column",
+          alignItems: "flex-start",
+        }}
+      >
+        <span
+          style={{
+            color: "#211a16",
+            fontFamily: "IBM Plex Mono",
+            fontWeight: 400,
+            fontSize: 22,
+            letterSpacing: -1,
+          }}
+        >
+          builds things at the intersection
+        </span>
+        <span
+          style={{
+            marginTop: 4,
+            color: "#211a16",
+            fontFamily: "IBM Plex Mono",
+            fontWeight: 400,
+            fontSize: 22,
+            letterSpacing: -1,
+          }}
+        >
+          of technology, people and impact.
+        </span>
+        <span
+          style={{
+            marginTop: 18,
+            color: "#6b5746",
+            fontFamily: "Geist",
+            fontSize: 18,
+            lineHeight: 1.4,
+            width: 455,
+          }}
+        >
+          I build useful software, explore business ideas and create interactive
+          experiences that bring people together.
+        </span>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          display: "flex",
+          right: 0,
+          top: 105,
+          width: 700,
+          height: 477,
+        }}
+      >
         {/* ImageResponse consumes embedded bytes. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`data:image/png;base64,${avatar.toString("base64")}`} width={340} height={340} alt="" />
+        <img
+          src={`data:image/png;base64,${mascot.toString("base64")}`}
+          width={700}
+          height={477}
+          alt=""
+        />
       </div>
-      <svg width="74" height="64" viewBox="0 0 74 64" style={{ position: "absolute", right: 43, top: 82 }}>
-        <path d="M8 37 22 9m0 37 32-25M28 57l42-8" fill="none" stroke="#e62326" strokeWidth="6" strokeLinecap="round" />
-      </svg>
     </div>,
     {
       ...size,
-      fonts: [{ name: "Caveat Brush", data: brush, weight: 400, style: "normal" }],
+      fonts: [
+        { name: "Caveat Brush", data: brush, weight: 400, style: "normal" },
+        { name: "IBM Plex Mono", data: mono, weight: 400, style: "normal" },
+        { name: "Geist", data: sans, weight: 400, style: "normal" },
+      ],
     },
   );
 }
