@@ -146,11 +146,11 @@ export function CameraPlayground() {
     setSupported(Boolean(navigator.mediaDevices?.getUserMedia));
     // Warm up near the playground, without requesting camera permission.
     const section = sectionRef.current;
-    const observer = section && navigator.mediaDevices?.getUserMedia
-      ? new IntersectionObserver((entries) => {
+    const observer = section && navigator.mediaDevices && "getUserMedia" in navigator.mediaDevices
+      ? new IntersectionObserver((entries, currentObserver) => {
           if (entries.some((entry) => entry.isIntersecting)) {
             void prepareTracker().catch(() => {});
-            observer?.disconnect();
+            currentObserver.disconnect();
           }
         }, { rootMargin: "500px" })
       : null;
